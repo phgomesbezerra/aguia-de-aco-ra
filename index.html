@@ -1933,7 +1933,7 @@ function checkARSupport(){
     }else{
       btn.disabled=true;
       box.className='err'; box.id='arStatus';
-      box.innerHTML='<b>RA imersiva não suportada aqui.</b> Provável causa: aparelho sem ARCore, Chrome desatualizado ou navegador sem WebXR. Próximo passo: Chrome atualizado no Android — ou jogue agora no modo teste.';
+      box.innerHTML='<b>RA imersiva não suportada aqui.</b> Causa mais comum: ARCore ausente/desatualizado. Próximo passo: na Play Store, instale/atualize <b>"Serviços do Google Play para RA"</b>, atualize o Chrome e reinicie o celular — ou jogue agora no modo teste.';
     }
   }).catch(function(err){
     arSupported=false; btn.disabled=true;
@@ -1946,9 +1946,9 @@ function xrErrorPT(err){
   if(name==='NotAllowedError') return ['Permissão negada',
     'O Chrome não deixou abrir a câmera/RA.',
     'Próximo passo: toque no cadeado da barra de endereço, permita a câmera e tente de novo.'];
-  if(name==='NotSupportedError') return ['RA não suportada',
-    'Este aparelho/navegador não oferece realidade aumentada imersiva com detecção de chão.',
-    'Próximo passo: use o Chrome atualizado num Android com ARCore — ou jogue no modo teste sem câmera.'];
+  if(name==='NotSupportedError') return ['RA não suportada neste aparelho',
+    'O Chrome não conseguiu abrir a RA com detecção de chão. Causa mais comum: o ARCore ("Serviços do Google Play para RA") não está instalado ou está desatualizado neste celular.',
+    'Próximo passo: na Play Store, instale/atualize "Serviços do Google Play para RA", atualize o Chrome, reinicie o celular e tente de novo. Se a Play Store disser que o app não é compatível, o aparelho não tem suporte a ARCore — aí o caminho é o modo teste sem câmera.'];
   if(name==='InvalidStateError') return ['Sessão já aberta',
     'Já existe uma sessão de RA ativa.',
     'Próximo passo: feche outras abas/apps de RA e tente de novo.'];
