@@ -1,32 +1,64 @@
-# Águia de Aço RA
+# 🚁 Águia de Aço RA
 
-Jogo 3D de helicóptero para navegador. Tem dois modos: realidade aumentada (RA), que usa o ambiente ao redor como cenário, e teste sem câmera, que roda em um cenário virtual.
+![Capa do Águia de Aço RA](assets/capa.jpg)
 
-## Arquivos
+**Combate de helicóptero em realidade aumentada de verdade** — direto no Chrome do Android, sem instalar nada.
 
-| Arquivo | Conteúdo |
-| --- | --- |
-| `jogo-de-helicoptero-em-ra.html` | Exportação original do jogo, sem alterações. Contém a interface, a lógica e o Three.js incorporado. |
-| `README.md` | Instruções de execução e teste. |
-| `THIRD-PARTY-NOTICES.txt` | Aviso de licença do Three.js incorporado. |
+### ▶️ Jogar agora
+**https://phgomesbezerra.github.io/aguia-de-aco-ra/**
 
-Não é preciso instalar dependências do projeto nem compilar. O HTML carrega fontes do Google quando disponíveis. O Three.js incorporado usa a [licença MIT](https://github.com/mrdoob/three.js/blob/dev/LICENSE); isso não define a licença do jogo.
+> Requer Chrome no Android com ARCore (Serviços do Google Play para RA) e permissão de câmera. Sem ARCore, use o **modo teste sem câmera** dentro do próprio jogo.
 
-## Testar sem câmera
+---
 
-1. Baixe ou clone o repositório. No terminal, abra a pasta do projeto.
-2. Com Python 3 instalado, rode `py -m http.server 8000 --bind 127.0.0.1` no Windows ou `python3 -m http.server 8000 --bind 127.0.0.1` no macOS/Linux.
-3. Abra `http://localhost:8000/jogo-de-helicoptero-em-ra.html` em um navegador com WebGL.
-4. Selecione **Modo teste sem câmera** e depois **Decolar**. Use os controles na tela ou, no computador, W/A/S/D (ou as setas) para mover, R/V para subir/descer e Q/E para girar. Encerre o servidor com `Ctrl+C`.
+## Como funciona
 
-## Testar a RA no Android
+1. **Fixe a base no chão real** — aponte o celular para o piso, espere a prévia da plataforma grudar na superfície e toque em **FIXAR BASE AQUI**. A base usa âncora XR: fica presa ao chão mesmo andando em volta dela, e só solta pelo menu **Reposicionar**.
+2. **Decole e voe** — helicóptero de combate estilo Apache, com rotores girando, inclinação ao acelerar e virar, e som de rotor sintetizado.
+3. **Combate só na cabine** — no ambiente real só existem a base e o helicóptero. Inimigos, mira e HUD vivem na telinha ao vivo da câmera do helicóptero e na visão da cabine em tela cheia.
+4. **Cumpra a missão** — destrua alvos prioritários, resgate soldados voando baixo e devolva-os à base, gerencie combustível, munição e blindagem, e pouse na plataforma para reabastecer, reparar e recarregar.
 
-A RA precisa da página servida por **HTTPS**, aberta diretamente no Chrome de um Android compatível com WebXR e com os Serviços do Google Play para RA (ARCore). O link de código do GitHub não executa o jogo e este repositório não está configurado como site.
+## Controles
 
-Em uma hospedagem HTTPS já autorizada, abra a página diretamente, toque em **Iniciar em RA**, permita a câmera e aponte para o chão. Quando a prévia encontrar o piso, toque em **Fixar base aqui** e depois em **Decolar**.
+| Controle | Função |
+|---|---|
+| Stick esquerdo | Subir/descer e girar |
+| Stick direito | Frente/trás e lados |
+| **TURBO** | Aceleração máxima (gasta mais combustível) |
+| **TIRO** | Canhão |
+| **MÍSSIL** | Míssil com trava de alvo na mira |
+| **DECOLAR / POUSAR** | Sai do chão / pousa |
+| **VOLTAR PRA BASE** | Piloto automático: centraliza e pousa sozinho (mexer nos sticks cancela) |
+| **🎥 Câmera** | Alterna entre RA e visão da cabine em tela cheia |
+| **+ / −** | Tamanho do helicóptero |
+| **👁 Limpar** | Esconde os controles para andar em volta vendo o helicóptero |
 
-Se aparecer um erro de `Permissions-Policy` ou `xr-spatial-tracking` ao abrir em uma prévia incorporada, tente a página diretamente em vez da prévia. Se o erro persistir, confira a [política de permissões da hospedagem](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/xr-spatial-tracking). Um erro de política por si só não indica incompatibilidade do celular.
+## Destaques
 
-## Verificação
+- 🌍 **RA de verdade**: WebXR `immersive-ar` com hit-test obrigatório (só superfícies horizontais), âncora XR e DOM overlay — nada de giroscópio fingindo ser RA
+- 🚁 Helicóptero detalhado: fuselagem alongada, rotor principal e de cauda girando, canhão frontal, mísseis laterais, trem de pouso e luzes de navegação
+- 🎯 Missões com alvos prioritários, resgates, cronômetro, pontuação e bônus de tempo
+- 🛡️ Zona segura ao redor da base: inimigo não atira colado nela
+- 🔊 Som 100% sintetizado (rotor, canhão, míssil, explosões) — nenhum arquivo de áudio
+- ⚡ Leve para celular intermediário: página única, qualidade automática por FPS, sem sombras pesadas
+- 🧪 Modo teste sem câmera, avisando honestamente que não é RA
 
-No Chrome de computador, o modo sem câmera renderizou a cena 3D, decolou e aceitou o comando de retorno à base. O teste não verificou a câmera, a detecção do piso nem a sessão WebXR em um Android físico.
+## Tecnologia
+
+- HTML/CSS/JavaScript em **página única** (`index.html`)
+- [Three.js](https://threejs.org/) embutido — sem dependência de CDN
+- WebXR Device API (hit-test, anchors, DOM overlay)
+- WebAudio para todo o som
+
+## Roadmap
+
+- [ ] Recorde permanente e ranking
+- [ ] Olhar ao redor na cabine movendo o celular
+- [ ] Suporte a controle Bluetooth e comando de voz
+- [ ] Novas missões: escolta, defesa da base, corrida contra o relógio
+- [ ] Vento, clima e modo noturno com farol de busca
+- [ ] Níveis de dificuldade
+
+---
+
+*Visual e nome originais. Feito para rodar no bolso: abriu o link, fixou a base, decolou.*
