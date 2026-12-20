@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Águia de Aço RA — Helicóptero de Combate</title>
+<title>Águia de Aço RA | Resgate na Tempestade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -213,6 +213,154 @@ button{min-height:48px}
   #miniWrap{width:300px}
   .stick{width:148px;height:148px}
 }
+/* Prévia: faixas de leitura e de toque, separadas do cenário. */
+:root{
+  --edge-l:max(10px,env(safe-area-inset-left,0px));
+  --edge-r:max(10px,env(safe-area-inset-right,0px));
+  --top-ui:calc(env(safe-area-inset-top,0px) + 8px);
+  --dock:calc(var(--safe-b) + 30px);
+  --stick-d:clamp(88px,27vw,124px);
+  --glass:#101a18;
+  --hud-border:#40584e;
+}
+.card,.screen{touch-action:pan-y}
+#topbar{padding:0;top:var(--top-ui);left:var(--edge-l);right:var(--edge-r);gap:6px;align-items:stretch}
+#statusPill{min-width:0;min-height:48px;font-size:13px;background:var(--glass);gap:7px;padding:5px 8px}
+.iconbtn{height:48px;width:48px}
+#btnCockpit{width:auto;flex:0 0 auto;margin:0;height:48px;padding:0 12px;letter-spacing:.04em}
+#flightStrip{position:absolute;top:calc(var(--top-ui) + 55px);left:var(--edge-l);right:var(--edge-r);max-width:640px;
+  margin-inline:auto;border:1px solid var(--hud-border);background:var(--glass);border-radius:12px;color:#f6fff9;
+  font-size:13px;line-height:1.25;box-shadow:0 4px 14px #0006}
+.flightReadout{display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;padding:7px 9px}
+.flightReadout span{white-space:nowrap}
+#flightTask{font-weight:700;flex:1 1 auto;white-space:normal}
+.flightReadout strong{color:#d6ffe2}
+#flightFuel.warn{color:#ffdb87}
+#learnFlight{display:flex;align-items:center;gap:8px;border-top:1px solid #42594f;padding:0 5px 0 9px;color:#ffe4a2}
+#learnText{flex:1;font-weight:600}
+#learnSkip{min-height:44px;padding:0 8px;color:#e5f1e9;background:transparent;border:0;text-decoration:underline;font-size:14px}
+#miniWrap{right:var(--edge-r);width:clamp(100px,31vw,190px)}
+#miniFrame .tag{font-size:9px;letter-spacing:.04em}
+#testBanner{display:none!important}
+.stick{width:var(--stick-d);height:var(--stick-d);bottom:var(--dock)}
+.stick .knob{width:42%;height:42%}
+#stickL{left:var(--edge-l)}#stickR{right:var(--edge-r)}
+.stick .lbl{bottom:-20px;color:#f6fff9;font-size:10px;letter-spacing:.05em;text-shadow:0 1px 3px #000,0 1px 5px #000}
+#centerBtns{bottom:calc(var(--dock) + var(--stick-d) + 10px);width:max-content;flex-direction:row;gap:7px;align-items:center;max-width:calc(100vw - 20px)}
+#btnTakeoff,#btnReturn{min-width:104px;height:48px;font-size:15px;padding-inline:12px;letter-spacing:.055em;box-shadow:0 4px 12px #0008}
+#actions{bottom:calc(var(--dock) + var(--stick-d) + 66px);left:50%;right:auto;transform:translateX(-50%);flex-direction:row;gap:8px}
+#actions .act{width:57px;height:54px;min-height:48px;border-radius:12px;font-size:12px;letter-spacing:.03em}
+#actions .act svg{width:18px;height:18px}
+#sizeBtns{position:static;flex-direction:row;align-items:center;justify-content:space-between;margin-block:10px;
+  padding:6px 8px;border:1px solid #ffffff30;border-radius:14px;background:#ffffff0f}
+#sizeBtns .cap{font-size:14px;letter-spacing:.03em;text-align:left;color:#f2f0e6;flex:1;padding-left:6px}
+#sizeBtns button{width:45px;height:44px;min-height:44px}
+#hudExtras{position:absolute;left:var(--edge-l);right:auto;max-width:calc(100% - var(--edge-l) - var(--edge-r));
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;padding:5px 8px;border:1px solid var(--hud-border);
+  border-radius:8px;background:var(--glass);color:#e9fff0;text-shadow:none;font-size:13px;font-weight:600;z-index:1}
+#hudExtras #timerScore,#hudExtras #hudAmmo,#hudExtras #hudBars,#hudExtras #compass,#hudExtras #hudAlt{position:static;transform:none;font:inherit;text-align:left;display:block;width:auto;white-space:nowrap}
+#hudExtras .small{font:inherit;opacity:1}
+#hudExtras .bar .blab{display:inline;font:inherit;letter-spacing:normal}
+#hudExtras .bar .blab span+span{margin-left:4px}
+#hudExtras .bar.low .blab{color:#ffb5a6}
+#hud .frame{display:none}
+#markers{z-index:0}
+.marker{max-width:min(48vw,184px);line-height:1.15;letter-spacing:.02em;text-shadow:none}
+.marker.prio{color:#ffad9f}.marker.rescue{color:#baffd8}.marker.base{color:#b2edff}
+.marker .dia{display:block;width:10px;height:10px;background:#15241f;margin-bottom:3px}
+.marker .dist{font-size:12px;background:#111b18;color:inherit;border:1px solid currentColor;border-radius:5px;
+  padding:2px 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+.marker.is-primary .dist{font-weight:800;border-width:2px}
+#lockTxt{max-width:90%;white-space:normal;text-align:center;background:#251810;padding:3px 8px;border-radius:6px;font-size:14px;letter-spacing:.03em;z-index:2}
+#toast{top:auto;bottom:calc(var(--dock) + var(--stick-d) + 132px);padding:6px 11px;font-size:14px;border-radius:9px;max-width:min(90vw,380px);width:max-content}
+@media (orientation:landscape) and (max-height:560px){
+  :root{--dock:calc(var(--safe-b) + 24px);--stick-d:clamp(78px,23dvh,106px)}
+  #centerBtns{bottom:var(--dock)}
+  #miniWrap{width:clamp(96px,20vw,132px)}
+  #actions{left:auto;right:var(--edge-r);transform:none;bottom:calc(var(--dock) + var(--stick-d) + 8px)}
+  #toast{bottom:calc(var(--dock) + 55px)}
+}
+
+/* Treino de resgate: só aparece neste modo sem câmera. */
+#btnStartRescue{background:#b8f7dd;color:#102f25;margin:10px 0 3px;letter-spacing:.035em;font-size:25px;min-height:58px}
+#rescueTag{display:inline-block;color:#b8f7dd;font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:8px}
+#startScreen .rescueIntro{margin:6px 0 12px}
+#rescueGuide{border-top:1px solid #40584e;padding:7px 9px 8px;color:#ddf9ed;font-size:14px;min-height:34px}
+#rescueText{display:block;font-weight:600;line-height:1.25}
+#rescueProgress{width:100%;display:block;height:7px;margin-top:7px;border:0;border-radius:8px;overflow:hidden;background:#33453e;accent-color:#8af1bf}
+#rescueProgress::-webkit-progress-bar{background:#33453e}
+#rescueProgress::-webkit-progress-value{background:#8af1bf}
+#rescueGuide.paused #rescueProgress::-webkit-progress-value{background:#ffd17b}
+#rescueGuide.paused{color:#ffe2a9}
+#btnLadder,#btnStow{min-height:48px;border:1px solid #a5ebcf;color:#dffff1;background:#173d32;border-radius:14px;
+ padding:0 12px;font-size:16px;font-weight:700;box-shadow:0 4px 12px #0008;white-space:nowrap}
+#btnLadder{background:#b1f4d7;color:#102a20}
+#trainingFinish .card{max-width:390px}
+#trainingFinish h2{color:#b8f7dd}
+#trainingFinish .bigbtn{background:#b8f7dd;color:#102f25;letter-spacing:.045em}
+#trainingFinish .secondary{border:1px solid #72877e;background:#ffffff0c;color:#effff8}
+.training #flightStrip{border-color:#587769}
+.training #flightTask{color:#b8f7dd}
+.training #statusPill{color:#dcfff2}
+.training #centerBtns{max-width:calc(100vw - var(--edge-l) - var(--edge-r));gap:5px}
+.training #toast{bottom:calc(var(--dock) + var(--stick-d) + 66px)}
+@media (orientation:landscape) and (max-height:560px){
+ .training #centerBtns{bottom:var(--dock)}
+ .training #toast{bottom:calc(var(--dock) + 56px)}
+}
+/* Realce da trava: discreto, localizado e sem mudar a mira. */
+#targetCue{position:absolute;z-index:1;width:46px;height:46px;transform:translate(-50%,-50%);
+  pointer-events:none;border-radius:9px;border:2px solid #ff4b57;
+  outline:1px solid #2d060b;box-shadow:0 0 0 3px #ff263a61}
+#targetCue::after{content:"";position:absolute;inset:-6px;border:2px solid #ff3349;border-radius:12px;
+  animation:targetPulse 1.4s ease-in-out infinite;opacity:.7}
+@keyframes targetPulse{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#targetCue::after{animation:none;opacity:.8}}
+
+/* Resgate na tempestade: tabuleiro e HUD só deste modo. */
+#stormIntro{margin:16px 0 10px;padding:12px;border-radius:15px;border:1px solid #567c82;background:linear-gradient(145deg,#20383c,#152a2e);color:#e9f9fc}
+#stormIntro h2{font-size:26px;line-height:1.05;margin:0;color:#d2f5ff;letter-spacing:.02em}
+#stormIntro p{font-size:14px;line-height:1.32;margin:7px 0;color:#d4e6eb}
+#stormIntro fieldset{border:0;padding:0;margin:10px 0 0;min-width:0}
+#stormIntro legend{font-size:12px;font-weight:700;color:#bfd4dc;padding:0}
+.stormChoices{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stormChoice{min-width:0;min-height:44px;display:flex;align-items:center;gap:6px;padding:4px 7px;border:1px solid #64818b;border-radius:9px;color:#f2faff;font-size:13px;font-weight:700;cursor:pointer}
+.stormChoice:has(:checked){background:#345860;border-color:#b5f4ff}
+.stormChoice input{margin:0;accent-color:#b8f2ff}
+#btnStartStorm{background:#a9e7f7;color:#0b303d;min-height:50px;letter-spacing:.025em;font-size:21px;margin:9px 0 0}
+#btnStartRescue{font-size:20px;min-height:50px;margin-top:3px}
+#stormBar{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;border-top:1px solid #42616a;padding:5px 9px;color:#e5f7ff}
+#stormWind{display:flex;align-items:center;gap:5px;font-weight:700}
+#stormArrow{width:19px;height:19px;flex:none;display:block;transform-origin:center}
+#stormAssist{color:#b9e7f3;font-weight:600}
+#stormArmor.warn{color:#ffcf7a}
+.storm #flightStrip{border-color:#5e8793;background:#101d24}
+.storm #rescueGuide.crate{color:#ffe4a7}
+.storm #rescueGuide.crate #rescueProgress{accent-color:#ffcc78}
+.storm #rescueGuide.crate #rescueProgress::-webkit-progress-value{background:#ffcc78}
+.storm #btnLadder.crate{background:#ffdd96;color:#312207;border-color:#ffefc7}
+#stormMap{position:absolute;right:var(--edge-r);width:clamp(84px,25vw,112px);color:#e0f2fb;background:#101d24e8;border:1px solid #648595;border-radius:11px;box-shadow:0 3px 8px #0004;pointer-events:none}
+#stormMap svg{width:100%;display:block;height:auto}
+#stormMap .mapDot{stroke:#101d24;stroke-width:1.15}
+#stormMap .mapOff{opacity:.23}
+#stormReport{margin:12px 0 6px;padding:10px 11px;border:1px solid #527780;border-radius:12px;background:#152830;color:#edfcff}
+#stormReport dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:7px 11px;align-items:center;font-size:14px}
+#stormReport dd{margin:0;text-align:right;font-weight:700;color:#b7edf9;font-variant-numeric:tabular-nums}
+#stormReport .scoreNumber,#stormReport .scoreLabel{padding-bottom:6px;margin-bottom:2px;border-bottom:1px solid #42636a;font-size:18px;font-weight:800}
+#stormReport p{font-size:12px;line-height:1.3;color:#c3dce1;margin:8px 0 0}
+@media(max-width:350px){#stormBar{font-size:12px;gap:3px 7px}#stormIntro h2{font-size:24px}}
+@media(orientation:landscape) and (max-height:560px){#stormMap{width:86px}#trainingFinish .card{max-width:560px}}
+@media(orientation:landscape) and (max-height:440px){
+ #trainingFinish .card{padding:12px 15px;display:grid;grid-template-columns:1fr 1fr;gap:6px 9px;max-height:calc(100dvh - 20px)}
+ #trainingFinish .card>:not(button){grid-column:1/-1}
+ #trainingFinish h2{margin:0;line-height:1.05;font-size:25px}
+ #trainingFinish #trainingOutcome{margin:0;font-size:13px}
+ #trainingFinish .bigbtn{margin:0;min-height:46px;font-size:18px}
+ #stormReport{margin:2px 0 3px;padding:7px 9px}
+ #stormReport dl{gap:3px 9px;font-size:13px}
+ #stormReport .scoreLabel,#stormReport .scoreNumber{padding-bottom:2px;margin-bottom:0;font-size:15px}
+ #stormReport p{margin:5px 0 0;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -225,9 +373,27 @@ button{min-height:48px}
       <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>MENU
     </button>
     <div id="statusPill"><span class="dot"></span><span id="statusTxt">Preparando…</span></div>
+    <button id="btnCockpit" class="hidden">Cabine</button>
     <button id="btnClean" class="iconbtn" aria-label="Limpar tela">
       <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>LIMPAR
     </button>
+  </div>
+
+  <div id="flightStrip" class="hidden">
+    <div class="flightReadout">
+      <span id="flightTask">Pronto para decolar</span>
+      <span>Comb. <strong id="flightFuel">100%</strong></span>
+      <span>Alt. <strong id="flightAlt">0 m</strong></span>
+    </div>
+<div id="stormBar" class="hidden"><span id="stormWind"><svg id="stormArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-5-6 5 6 5-6" fill="none" stroke="#a9e7f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="stormWindText">Vento</span></span><span id="stormAssist">Ajuda ligada</span><span>Estr. <strong id="stormArmor">100%</strong></span></div>
+    <div id="rescueGuide" class="hidden">
+      <span id="rescueText" aria-live="polite"></span>
+      <progress id="rescueProgress" class="hidden" max="100" value="0" aria-label="Progresso do resgate pela escada"></progress>
+    </div>
+    <div id="learnFlight" class="hidden">
+      <span id="learnText" aria-live="polite"></span>
+      <button id="learnSkip">Pular guia</button>
+    </div>
   </div>
 
   <!-- telinha da câmera da cabine (o quad 3D é desenhado atrás desta moldura) -->
@@ -236,16 +402,12 @@ button{min-height:48px}
       <span class="tag"><i></i>CÂMERA DA CABINE</span>
       <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span>
     </div>
-    <button id="btnCockpit">⛶ VISÃO DA CABINE</button>
   </div>
 
   <!-- HUD de combate (só na visão da cabine) -->
   <div id="hud" class="hidden">
     <div class="frame"></div>
     <div id="cockpitFrame"></div>
-    <div id="timerScore"><span id="hudTimer">00:00</span><br><span class="small">PONTOS <span id="hudScore">0</span></span></div>
-    <div id="objective"><span id="objMain">Destrua os alvos prioritários</span><br><span class="sub" id="objSub"></span></div>
-    <div id="compass">N ··· NE ··· L ··· SE ··· S ··· SO ··· O ··· NO</div>
     <div id="crosshair">
       <svg viewBox="0 0 74 74">
         <circle cx="37" cy="37" r="17" fill="none" stroke="#7dff9a" stroke-width="1.6" opacity=".9"/>
@@ -255,17 +417,19 @@ button{min-height:48px}
       </svg>
     </div>
     <div id="lockTxt" class="hidden">TRAVA DE MÍSSIL</div>
-    <div id="hudBars">
-      <div class="bar" id="barFuel"><div class="blab"><span>COMBUSTÍVEL</span><span id="fuelNum">100%</span></div><div class="track"><div class="fill" id="fuelFill"></div></div></div>
-      <div class="bar" id="barArmor"><div class="blab"><span>BLINDAGEM</span><span id="armorNum">100%</span></div><div class="track"><div class="fill" id="armorFill"></div></div></div>
+    <div id="hudExtras">
+      <span id="hudAmmo">Tiros <span id="ammoNum">300</span> · Mísseis <span id="missileNum">8</span></span>
+      <span id="hudBars"><span class="bar" id="barArmor"><span class="blab">Blindagem <span id="armorNum">100%</span></span></span></span>
+      <span id="hudAlt"><span id="spdNum">0</span> km/h</span>
+      <span id="timerScore"><span id="hudTimer">00:00</span> · <span id="hudScore">0</span> pts</span>
+      <span id="compass" aria-label="Rumo"></span>
     </div>
-    <div id="hudAmmo">CANHÃO <span id="ammoNum">300</span><br>MÍSSEIS <span id="missileNum">8</span><br><span class="small">RESGATADOS <span id="rescueNum">0/6</span> · A BORDO <span id="aboardNum">0</span></span></div>
-    <div id="hudAlt">ALT <span id="altNum">0</span> m · <span id="spdNum">0</span> km/h</div>
-    <div id="warn" class="hidden">COMBUSTÍVEL BAIXO</div>
     <div id="markers"></div>
+    <div id="targetCue" class="hidden" aria-hidden="true"></div>
     <div id="hitFlash"></div>
   </div>
 
+<div id="stormMap" class="hidden" role="img" aria-label="Minimapa da tempestade: H é a base, círculos verdes são pessoas, C é combustível, + é reparo."><svg viewBox="0 0 112 96" aria-hidden="true"><path d="M6 29h100M6 54h100M6 79h100M28 12v77M56 12v77M84 12v77" stroke="#35515f" stroke-width=".7"/><text x="9" y="14" fill="#daeaf2" font-size="9" font-weight="700">N</text><text x="80" y="14" fill="#b3d4e1" font-size="8">ROTA</text><g id="stormMapTargets"></g><path id="stormMapShip" d="M0 -5.5 4.5 5 0 3 -4.5 5Z" fill="white" stroke="#111c20" stroke-width=".85"/></svg></div>
   <!-- guia de posicionamento da base -->
   <div id="guide" class="hidden">
     <div id="guideText"><b>Procurando o chão…</b> mova o celular devagar apontando pro chão.</div>
@@ -274,11 +438,6 @@ button{min-height:48px}
 
   <!-- controles de voo -->
   <div id="controls" class="hidden">
-    <div id="sizeBtns">
-      <button id="btnSizeUp" aria-label="Aumentar helicóptero">+</button>
-      <div class="cap">TAMANHO</div>
-      <button id="btnSizeDown" aria-label="Diminuir helicóptero">−</button>
-    </div>
     <div id="actions">
       <button id="btnFire" class="act"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>TIRO</button>
       <button id="btnMissile" class="act"><svg viewBox="0 0 24 24"><path d="M5 19c6-1 11-6 13-13l1-3-3 1C9 6 5 11 5 19z"/><path d="M5 19l-2 2M9 15l-4 1 1-4"/></svg>MÍSSIL</button>
@@ -288,6 +447,8 @@ button{min-height:48px}
     <div id="stickR" class="stick"><div class="cross"></div><div class="knob"></div><div class="lbl">FRENTE · LADOS</div></div>
     <div id="centerBtns">
       <button id="btnTakeoff">DECOLAR</button>
+      <button id="btnLadder" class="hidden">Baixar escada</button>
+      <button id="btnStow" class="hidden">Recolher escada</button>
       <button id="btnReturn" disabled>VOLTAR PRA BASE</button>
     </div>
   </div>
@@ -307,7 +468,13 @@ button{min-height:48px}
   <!-- tela inicial -->
   <div id="startScreen" class="screen">
     <div class="card">
+      <span id="rescueTag">PRÉVIA DE JOGO · SEM CÂMERA</span>
       <h1>ÁGUIA DE AÇO <span>RA</span></h1>
+<section id="stormIntro" aria-labelledby="stormHeading"><h2 id="stormHeading">Resgate na Tempestade</h2><p>Três pessoas, duas caixas e rajadas de vento. Escada e guincho automáticos ao pairar dentro do círculo. No modo iniciante, solte o joystick direito para manter a posição.</p><fieldset><legend>Controle do vento</legend><div class="stormChoices"><label class="stormChoice"><input type="radio" name="stormFlight" id="stormEasy" checked> Iniciante</label><label class="stormChoice"><input type="radio" name="stormFlight" id="stormManual"> Manual</label></div></fieldset><button id="btnStartStorm" class="bigbtn">VOAR NA TEMPESTADE</button></section>
+      <button id="btnStartRescue" class="bigbtn">MISSÃO DE RESGATE</button>
+      <button id="btnStartTest" class="bigbtn">MODO TESTE SEM CÂMERA</button>
+      <button id="btnStartAR" class="bigbtn">INICIAR EM RA</button>
+      <p class="dim">Para ver a mira vermelha, use Modo Teste e entre na Cabine.</p>
       <p>Helicóptero de combate em <b>realidade aumentada de verdade</b>: a base de operações fica ancorada no chão real da sua casa e você pilota ao redor dela. O combate — tanques, alvos prioritários e resgates — só aparece na <b>câmera da cabine</b>, nunca no ambiente real.</p>
       <div class="feat">
         <div><b>Base no chão real</b>Hit-test + âncora XR: fixou, não sai do lugar.</div>
@@ -315,8 +482,6 @@ button{min-height:48px}
         <div><b>Câmera da cabine</b>Telinha ao vivo ou tela cheia com HUD.</div>
         <div><b>Missões</b>Alvos prioritários, resgates e reabastecimento.</div>
       </div>
-      <button id="btnStartAR" class="bigbtn">INICIAR EM RA</button>
-      <button id="btnStartTest" class="bigbtn">MODO TESTE SEM CÂMERA</button>
       <button id="btnHowStart" class="bigbtn">COMO JOGAR</button>
       <div id="arStatus">Verificando se este aparelho suporta realidade aumentada (WebXR)…</div>
       <p class="dim">Melhor experiência: Chrome no Android com ARCore, em ambiente bem iluminado, com espaço livre ao redor para andar em volta da base. O Chrome exige um toque para abrir a câmera — por isso a busca do chão começa ao tocar em INICIAR EM RA.</p>
@@ -328,6 +493,12 @@ button{min-height:48px}
     <div class="card">
       <button class="closeX" data-close="panelMenu" aria-label="Fechar menu">✕</button>
       <h2>MENU</h2>
+      <div id="sizeBtns">
+      <button id="btnSizeUp" aria-label="Aumentar helicóptero">+</button>
+      <div class="cap">Tamanho do helicóptero</div>
+      <button id="btnSizeDown" aria-label="Diminuir helicóptero">−</button>
+      </div>
+
       <button class="menurow" id="mReposition"><span>Reposicionar base<small>Solta a âncora e procura o chão de novo</small></span><span class="val">›</span></button>
       <button class="menurow" id="mClean"><span>Limpar tela<small>Esconde os controles para andar em volta</small></span><span class="val">›</span></button>
       <button class="menurow" id="mSound"><span>Som<small>Rotor, canhão, mísseis e explosões</small></span><span class="val" id="mSoundVal">LIGADO</span></button>
@@ -346,8 +517,8 @@ button{min-height:48px}
       <h2>COMO JOGAR</h2>
       <div class="howgrid">
         <div><b>1 · Fixe a base.</b> Aponte o celular pro chão e mova devagar até a plataforma aparecer grudada no piso. Toque em <b>FIXAR BASE AQUI</b> — a base fica ancorada e não perde o chão, mesmo andando em volta. Só solta em Menu › Reposicionar.</div>
-        <div><b>2 · Decole e pilote.</b> Stick esquerdo: subir/descer e girar. Stick direito: frente/trás e lados. Segure <b>TURBO</b> para acelerar. Botões <b>+ / −</b> mudam o tamanho do helicóptero.</div>
-        <div><b>3 · Combate só na cabine.</b> A telinha mostra ao vivo o que o piloto vê. Toque em <b>VISÃO DA CABINE</b> para tela cheia com mira, marcadores e HUD. No ambiente real só existem a base e o helicóptero.</div>
+        <div><b>2 · Decole e pilote.</b> Stick esquerdo: subir/descer e girar. Stick direito: frente/trás e lados. Segure <b>TURBO</b> para acelerar. Em <b>Menu › Tamanho</b>, os botões <b>+ / −</b> mudam o tamanho do helicóptero.</div>
+        <div><b>3 · Combate só na cabine.</b> A telinha mostra ao vivo o que o piloto vê. Toque em <b>CABINE</b> para tela cheia com mira, marcadores e HUD. No ambiente real só existem a base e o helicóptero.</div>
         <div><b>4 · Atire com mira.</b> Segure <b>TIRO</b> para o canhão. Para o <b>MÍSSIL</b>, mantenha o alvo perto da mira até travar (anel vermelho) e solte o botão.</div>
         <div><b>5 · Missão.</b> Destrua os 4 alvos prioritários (marcador vermelho) e resgate 6 soldados (marcador verde): voe baixo e devagar sobre eles para embarcar até 4, depois pouse na base para entregar.</div>
         <div><b>6 · Gerencie recursos.</b> Combustível, munição e blindagem acabam. Pousar na plataforma reabastece, repara e recarrega. <b>VOLTAR PRA BASE</b> pilota sozinho até pousar — mexer nos sticks cancela.</div>
@@ -356,6 +527,16 @@ button{min-height:48px}
     </div>
   </div>
 
+  <div id="trainingFinish" class="screen hidden">
+    <div class="card">
+      <span id="rescueTagEnd" class="cond">MISSÃO DE RESGATE</span>
+      <h2 id="trainingTitle">Resgate concluído</h2>
+      <p id="trainingOutcome"></p>
+<div id="stormReport" class="hidden"><dl><dt class="scoreLabel">Nota final</dt><dd class="scoreNumber" id="stormScore">0/100</dd><dt>Pessoas na base</dt><dd id="stormPeople">0/3</dd><dt>Estabilidade no resgate</dt><dd id="stormStability">0%</dd><dt>Combustível ao pousar</dt><dd id="stormFuel">0%</dd><dt>Tempo de voo</dt><dd id="stormTime">00:00</dd></dl><p>Base: 55 pontos · Estabilidade: 35 · Combustível: 10. O tempo não vale pontos.</p></div>
+      <button id="btnTrainAgain" class="bigbtn">JOGAR DE NOVO</button>
+      <button id="btnTrainExit" class="bigbtn secondary">VOLTAR AO INÍCIO</button>
+    </div>
+  </div>
   <!-- fim de missão -->
   <div id="panelEnd" class="screen hidden">
     <div class="card">
@@ -1025,6 +1206,409 @@ function spawnMission(){
   // resgates: 2+2+2 = 6
   addRescue( 75,-35,2); addRescue(-55,-145,2); addRescue(-135,95,2);
 }
+/* Prova de conceito de resgate: jogo sem câmera, independente da missão original. */
+var training=null;
+var RESCUE_POINTS=[[0,-0.90],[0.94,-0.90],[0.94,-1.80]];
+var RESCUE_RADIUS=0.25;
+var rescueObjects=new THREE.Group(); rescueObjects.visible=false; baseGroup.add(rescueObjects);
+var evacMarker=new THREE.Group(); rescueObjects.add(evacMarker);
+var evacRing=new THREE.Mesh(new THREE.RingGeometry(RESCUE_RADIUS-.024,RESCUE_RADIUS,48),
+  new THREE.MeshBasicMaterial({color:0x57f6b5,side:THREE.DoubleSide,toneMapped:false}));
+evacRing.rotation.x=-Math.PI/2; evacRing.position.y=.018; evacMarker.add(evacRing);
+var evacDot=sph(.02,new THREE.MeshBasicMaterial({color:0xb5ffdb}),0,.026,0); evacMarker.add(evacDot);
+var evacBeacon=cyl(.006,.006,.26,new THREE.MeshBasicMaterial({color:0x69f8c7,transparent:true,opacity:.42,depthWrite:false}),0,.13,0,8); evacMarker.add(evacBeacon);
+var evacPerson=new THREE.Group(); rescueObjects.add(evacPerson);
+var jacket=mat(0xff9c39,.8,0), jeans=mat(0x21354a,.8,0), face=mat(0xba8158,.86,0);
+evacPerson.add(box(.077,.095,.048,jacket,0,.105,0));
+evacPerson.add(sph(.027,face,0,.175,0));
+var evacLimbs=[];
+[-1,1].forEach(function(side){
+  var leg=box(.025,.091,.029,jeans,side*.023,.052,0), arm=box(.023,.069,.024,jacket,side*.049,.113,0);
+  evacPerson.add(leg,arm); evacLimbs.push({leg:leg,arm:arm,side:side});
+});
+var evacLadder=new THREE.Group(); rescueObjects.add(evacLadder);
+var ladderSteel=new THREE.MeshBasicMaterial({color:0xffdf8a,toneMapped:false});
+evacLadder.add(box(.012,1,.012,ladderSteel,-.044,-.5,0),box(.012,1,.012,ladderSteel,.044,-.5,0));
+for(var rung=0;rung<8;rung++) evacLadder.add(box(.094,.018,.013,ladderSteel,0,-.08-rung*.12,0));
+evacLadder.visible=false;
+function nextEvacPoint(){
+  if(stormRun()){var item=stormFocus(); return item&&item.point;}
+  return training&&RESCUE_POINTS[training.aboard];
+}
+/* Tempestade: missão de resgate independente, sem combate e sem câmera. */
+var STORM_TASKS=RESCUE_POINTS.map(function(p,i){return {point:p,id:i,kind:'person'};}).concat([
+  {point:[-.72,-.66],id:3,kind:'fuel'}, {point:[1.65,-1.47],id:4,kind:'repair'}
+]);
+var stormObjects=new THREE.Group(); rescueObjects.add(stormObjects); stormObjects.visible=false;
+var stormCable=box(.013,1,.013,new THREE.MeshBasicMaterial({color:0xffe3aa}),0,-.5,0);
+var stormWinch=new THREE.Group(); stormWinch.add(stormCable); stormObjects.add(stormWinch);
+var stormPinColor={person:0x7ff6bc,fuel:0xffd37e,repair:0x8cddff};
+function supplyMesh(item){
+  var g=new THREE.Group(), color=stormPinColor[item.kind];
+  var body=new THREE.MeshBasicMaterial({color:item.kind==='fuel'?0x896226:0x316180});
+  var stripe=new THREE.MeshBasicMaterial({color:color});
+  g.add(box(.125,.090,.090,body,0,.051,0));
+  g.add(box(.013,.093,.096,stripe,-.044,.052,0),box(.013,.093,.096,stripe,.044,.052,0));
+  g.add(box(.041,.011,.017,stripe,0,.1,0));
+  g.add(box(.046,.011,.003,stripe,0,.055,.046));
+  if(item.kind==='repair') g.add(box(.011,.042,.003,stripe,0,.055,.046));
+  else g.add(box(.03,.009,.003,stripe,0,.040,.046));
+  return g;
+}
+var stormPins=STORM_TASKS.map(function(item){
+  var root=new THREE.Group(), color=stormPinColor[item.kind];
+  var ring=new THREE.Mesh(new THREE.RingGeometry(RESCUE_RADIUS-.016,RESCUE_RADIUS,36),
+    new THREE.MeshBasicMaterial({color:color,side:THREE.DoubleSide,transparent:true,opacity:.58,depthWrite:false}));
+  ring.rotation.x=-Math.PI/2; ring.position.y=.021;
+  var dot=sph(.030,new THREE.MeshBasicMaterial({color:color,toneMapped:false}),0,.036,0);
+  var cargo=item.kind==='person'?null:supplyMesh(item);
+  root.add(ring,dot); if(cargo) root.add(cargo);
+  root.position.set(item.point[0],0,item.point[1]); stormObjects.add(root);
+  return {root:root,ring:ring,dot:dot,cargo:cargo};
+});
+var stormCargo=supplyMesh(STORM_TASKS[3]); stormObjects.add(stormCargo);
+var stormRepairCargo=supplyMesh(STORM_TASKS[4]); stormObjects.add(stormRepairCargo);
+var stormNs='http://www.w3.org/2000/svg';
+function mapX(x){return 14+(x+1.25)*25.8;}
+function mapY(z){return 18+(z+2.20)*25.8;}
+var stormMapPins=STORM_TASKS.concat([{point:[0,0],kind:'base'}]).map(function(item){
+  var group=document.createElementNS(stormNs,'g'), c=document.createElementNS(stormNs,'circle');
+  c.setAttribute('r',item.kind==='person'?4.7:6.2); c.setAttribute('class','mapDot');
+  c.setAttribute('fill',{person:'#7ff6bc',fuel:'#ffd37e',repair:'#8cddff',base:'#effaff'}[item.kind]);
+  group.setAttribute('transform','translate('+mapX(item.point[0])+' '+mapY(item.point[1])+')');
+  group.appendChild(c);
+  if(item.kind!=='person'){
+    var label=document.createElementNS(stormNs,'text');
+    label.setAttribute('y','2.8'); label.setAttribute('text-anchor','middle'); label.setAttribute('font-size','8');
+    label.setAttribute('font-weight','800'); label.setAttribute('fill','#11242c');
+    label.textContent={fuel:'C',repair:'+',base:'H'}[item.kind]; group.appendChild(label);
+  }
+  $('stormMapTargets').appendChild(group); return group;
+});
+function stormRun(){ return training&&training.storm?training:null; }
+function stormNearest(peopleOnly){
+  var r=stormRun(), pick=null, dist=Infinity;
+  STORM_TASKS.forEach(function(item){
+    if(!r||r.used[item.id]||(peopleOnly&&item.kind!=='person')) return;
+    var d=evacDistance(item.point);
+    if(d<dist){ pick=item; dist=d; }
+  });
+  return pick;
+}
+function stormFocus(){
+  var r=stormRun(); if(r.job) return r.job;
+  var nearby=stormNearest(false);
+  if(nearby&&evacDistance(nearby.point)<=RESCUE_RADIUS+.12) return nearby;
+  return stormNearest(true);
+}
+function stormName(item){return item.kind==='fuel'?'combustível':item.kind==='repair'?'reparo':'pessoa';}
+function resetStormDwell(r){r.autoTarget=null; r.autoDwell=0;}
+function resetStormCycle(){resetEvacCycle(); training.job=null; resetStormDwell(training); stormWinch.visible=false;}
+function startStormPickup(r,item){
+  r.job=item; r.phase='lowering'; resetStormDwell(r);
+}
+function updateStormAutoPickup(r,dt){
+  // Uma coleta recolhida manualmente só rearma depois de sair da área.
+  if(r.autoBlocked){
+    if(evacDistance(r.autoBlocked.point)>RESCUE_RADIUS+.06){
+      r.autoAway+=dt;
+      if(r.autoAway>=.35){ r.autoBlocked=null; r.autoAway=0; }
+    }else r.autoAway=0;
+  }
+  if(r.done||r.phase!=='ready'||document.hidden||!$('panelMenu').classList.contains('hidden')){
+    resetStormDwell(r); return;
+  }
+  var item=stormFocus();
+  if(!item||item===r.autoBlocked||!canUseLadder(item.point)){
+    resetStormDwell(r); return;
+  }
+  // Cada ponto precisa de 0,9 s contínuo na posição, altura e velocidade certas.
+  if(item!==r.autoTarget){r.autoTarget=item; r.autoDwell=0;}
+  r.autoDwell+=dt;
+  if(r.autoDwell>=.9) startStormPickup(r,item);
+}
+function stormWindAt(t){
+  var r=stormRun();
+  // Os intervalos de vento leve permitem içar sem ajuda; as rajadas exigem correção.
+  var pulse=Math.pow(.5+.5*Math.sin(t*.51-.8),4);
+  var angle=.98*Math.sin(t*.18)+.32*Math.cos(t*.37)+.46;
+  r.gust=pulse; r.windX=(.022+.164*pulse)*Math.sin(angle);
+  r.windZ=(.022+.164*pulse)*Math.cos(angle);
+}
+function stormDrift(dt,wish,inp){
+  var r=stormRun();
+  if(G.autopilot||G.wantLand||G.fuel<=0||G.dead){r.hold=null;return;}
+  var released=Math.hypot(inp.rx,inp.ry)<.085;
+  if(r.assist&&released){
+    if(!r.hold) r.hold={x:G.pos.x+G.vel.x*.19,z:G.pos.z+G.vel.z*.19};
+    wish.x+=clamp((r.hold.x-G.pos.x)*1.9,-.24,.24)+r.windX*.13;
+    wish.z+=clamp((r.hold.z-G.pos.z)*1.9,-.24,.24)+r.windZ*.13;
+  }else{
+    r.hold=null;
+    wish.x+=r.windX*(r.assist?.55:1); wish.z+=r.windZ*(r.assist?.55:1);
+  }
+  if(r.gust>.68&&Math.hypot(inp.rx,inp.ry)>.82&&Math.hypot(G.vel.x,G.vel.z)>.60){
+    var old=G.armor; G.armor=Math.max(10,G.armor-8*dt);
+    if(old>=35&&G.armor<35) toast('Estrutura danificada. Reduza a velocidade na rajada ou use uma caixa de reparo.',3100);
+  }
+}
+function stormVisual(t){
+  var r=stormRun(), job=r.job, focus=stormFocus(), p=focus&&focus.point;
+  if(r.done){evacMarker.visible=evacPerson.visible=evacLadder.visible=stormObjects.visible=false;return;}
+  stormObjects.visible=true;
+  stormPins.forEach(function(pin,i){
+    var item=STORM_TASKS[i], active=item===focus, working=item===job&&r.phase!=='ready';
+    pin.root.visible=!r.used[i]; pin.ring.material.opacity=active?.90:.52;
+    pin.dot.visible=item.kind==='person'&&!active;
+    if(pin.cargo) pin.cargo.visible=!working||r.phase==='lowering';
+  });
+  if(focus&&focus.kind==='person') updateEvacVisual(t);
+  else{evacMarker.visible=evacPerson.visible=evacLadder.visible=false;}
+  var lifted=job&&job.kind!=='person'&&r.phase!=='ready';
+  stormWinch.visible=!!lifted; stormCargo.visible=stormRepairCargo.visible=false;
+  if(!lifted) return;
+  var top=G.pos.y+.065;
+  var drop=r.phase==='lowering'?r.step:r.phase==='retract'?0:1-r.step;
+  var cableLen=Math.max(.008,(top-.074)*drop);
+  stormWinch.position.set(G.pos.x,top,G.pos.z); stormWinch.scale.y=cableLen;
+  if(r.phase!=='lowering'&&r.phase!=='retract'){
+    var cargo=job.kind==='fuel'?stormCargo:stormRepairCargo;
+    var mix=Math.min(1,r.step*6), length=Math.max(.008,(top-.074)*(1-r.step));
+    cargo.visible=true;
+    cargo.position.set(lerp(p[0],G.pos.x,mix),top-length-.075,lerp(p[1],G.pos.z,mix));
+    cargo.rotation.y=G.yaw;
+  }
+}
+function updateStormEvac(dt,t){
+  var r=stormRun(), job=r.job;
+  updateStormAutoPickup(r,dt);
+  if(!r.done&&job&&r.phase!=='ready'){
+    if(G.autopilot||G.wantLand||G.landed||G.fuel<=0){
+      if(job.kind==='person') r.unstableTime+=2;
+      resetStormCycle();
+    }else if(r.phase==='retract'){
+      r.step+=dt/.53;
+      if(r.step>=1){
+        r.used[job.id]=true;
+        if(job.kind==='person') r.aboard++;
+        else if(job.kind==='fuel'){
+          var before=G.fuel; G.fuel=Math.min(100,G.fuel+40);
+          G.fuelWarned=false;
+          toast('Caixa de combustível · +'+Math.round(G.fuel-before)+' p.p.',2100);
+        }else{
+          var armor=G.armor; G.armor=Math.min(100,G.armor+45);
+          toast('Caixa de reparo · +'+Math.round(G.armor-armor)+' p.p. de estrutura.',2100);
+        }
+        resetStormCycle(); sfx('pickup');
+      }
+    }else{
+      r.paused=!canUseLadder(job.point);
+      if(job.kind==='person'){
+        if(r.paused) r.unstableTime+=dt; else r.stableTime+=dt;
+      }
+      if(!r.paused){
+        var lower=r.phase==='lowering';
+        r.step+=dt/(lower?.8:job.kind==='person'?3.5:3.0);
+        r.progress=(lower?r.step*.18:.18+r.step*.82)*100;
+        if(r.step>=1){r.phase=lower?'climb':'retract';r.step=0;}
+      }
+    }
+  }
+  stormVisual(t);
+}
+function stormGuide(item){
+  var r=stormRun(), job=r.job, crate=item&&item.kind!=='person';
+  if(r.done) return r.won?'As três pessoas chegaram à base.':'Voo encerrado.';
+  if(G.fuel<=0&&!G.landed) return 'Sem combustível · descida de emergência.';
+  if(G.autopilot) return 'Piloto automático · aguarde o pouso.';
+  if(G.landed) return 'Decole e escolha um ponto verde. C: combustível · +: reparo.';
+  if(!item) return 'Todos a bordo ou na base. Toque em Voltar à base.';
+  if(r.phase==='retract') return crate?'Caixa recolhida · guardando o cabo.':'Pessoa a bordo · recolhendo a escada.';
+  if(r.paused) return (crate?'Coleta':'Resgate')+' em pausa. Volte ao círculo, ajuste a altura e solte os joysticks.';
+  if(r.phase==='lowering') return job.kind==='person'?'Baixando a escada. Mantenha o helicóptero parado.':'Baixando o cabo. Mantenha o helicóptero parado.';
+  if(r.phase==='climb') return job.kind==='person'?'Pessoa subindo. Mantenha o helicóptero parado.':'Içando caixa de '+stormName(job)+'. Mantenha o helicóptero parado.';
+  var target=crate?'a caixa de '+stormName(item):'o círculo verde';
+  if(evacDistance(item.point)>RESCUE_RADIUS) return 'Vá '+evacDirection(item.point)+' até '+target+'.';
+  if(G.pos.y<.16) return 'Suba um pouco com o joystick esquerdo.';
+  if(G.pos.y>.60) return 'Desça um pouco com o joystick esquerdo.';
+  if(!evacStable()) return r.gust>.59?'Rajada no círculo. Espere o vento aliviar e estabilize.':'Solte os joysticks para estabilizar.';
+  if(item===r.autoBlocked) return 'Automático suspenso. Use o botão ou saia do círculo e volte.';
+  return crate?'Mantenha o voo estável. O gancho baixa sozinho.':'Mantenha o voo estável. A escada baixa sozinha.';
+}
+function refreshStormHud(r){
+  var visible=!!r&&!G.clean&&G.mode==='test';
+  $('stormBar').classList.toggle('hidden',!visible); $('stormMap').classList.toggle('hidden',!visible);
+  if(!visible) return;
+  var angle=Math.atan2(r.windX,-r.windZ), from=(angle+Math.PI+Math.PI*2)%(Math.PI*2);
+  var north=['N','NE','L','SE','S','SO','O','NO'];
+  var wind='Vento de '+north[Math.round(from/(Math.PI/4))%8]+(r.gust>.58?' · rajada':' · leve');
+  if($('stormWindText').textContent!==wind) $('stormWindText').textContent=wind;
+  // A seta aponta para onde o vento empurra; norte do mapa fica para cima.
+  $('stormArrow').style.transform='rotate('+(angle-Math.PI)*180/Math.PI+'deg)';
+  $('stormAssist').textContent=r.assist?'Ajuda ligada':'Voo manual';
+  $('stormArmor').textContent=Math.round(G.armor)+'%'; $('stormArmor').classList.toggle('warn',G.armor<35);
+  STORM_TASKS.forEach(function(item,i){stormMapPins[i].classList.toggle('mapOff',!!r.used[item.id]);});
+  $('stormMapShip').setAttribute('transform','translate('+clamp(mapX(G.pos.x),7,105)+' '+clamp(mapY(G.pos.z),8,90)+') rotate('+(-G.yaw*180/Math.PI)+')');
+  $('stormMap').style.top=($('flightStrip').getBoundingClientRect().bottom+7)+'px';
+}
+function stormResult(){
+  var r=stormRun(), fuel=r.finalFuel;
+  var stability=r.stableTime>0?r.stableTime/(r.stableTime+r.unstableTime):0;
+  var score=Math.round(55*r.delivered/RESCUE_POINTS.length+35*stability+10*fuel/100);
+  $('stormScore').textContent=score+'/100'; $('stormPeople').textContent=r.delivered+'/'+RESCUE_POINTS.length;
+  $('stormStability').textContent=Math.round(stability*100)+'%'; $('stormFuel').textContent=Math.round(fuel)+'%';
+  $('stormTime').textContent=fmtTime(G.timer);
+}
+
+function evacDistance(p){ return Math.hypot(p[0]-G.pos.x,p[1]-G.pos.z); }
+function evacAligned(p){ return evacDistance(p)<=RESCUE_RADIUS && G.pos.y>=.16 && G.pos.y<=.60; }
+function evacStable(){
+  return Math.hypot(G.vel.x,G.vel.z)<.14 && Math.abs(G.vel.y)<.12 && Math.abs(G.yawVel)<.22 &&
+    Math.max(Math.abs(G.input.lx),Math.abs(G.input.ly),Math.abs(G.input.rx),Math.abs(G.input.ry))<.14;
+}
+function canUseLadder(p){
+  return !!p&&!G.landed&&!G.dead&&!G.wantLand&&!G.autopilot&&G.fuel>0&&evacAligned(p)&&evacStable();
+}
+function resetEvacCycle(){
+  training.phase='ready'; training.step=0; training.progress=0; training.paused=false; evacLadder.visible=false;
+}
+function updateEvacVisual(t){
+  var r=training, p=nextEvacPoint();
+  evacMarker.visible=evacPerson.visible=!!p&&!r.done;
+  if(!p||r.done){ evacLadder.visible=false; return; }
+  evacMarker.position.set(p[0],0,p[1]);
+  evacRing.material.color.setHex(canUseLadder(p)?0xbdffdd:0x40f1ac);
+  var deployed=r.phase!=='ready';
+  evacLadder.visible=deployed;
+  // Origem acompanha o modelo; a base da escada fica no chão quando estendida.
+  var topY=G.pos.y+.065, drop=r.phase==='lowering'?Math.max(.03,r.step):r.phase==='retract'?1-r.step:1;
+  var climb=r.phase==='climb'?r.step:r.phase==='retract'?1:0;
+  evacLadder.position.set(G.pos.x,topY,G.pos.z);
+  evacLadder.rotation.y=G.yaw;
+  evacLadder.scale.y=Math.max(.005,(topY-.024)*drop);
+  var lean=climb>0?.045:0, mix=r.phase==='climb'?Math.min(1,climb*5):climb;
+  evacPerson.visible=r.phase!=='retract';
+  evacPerson.position.set(lerp(p[0],G.pos.x,mix)+lean*Math.sin(G.yaw),.012+climb*(topY-.013),lerp(p[1],G.pos.z,mix)+lean*Math.cos(G.yaw));
+  evacPerson.rotation.y=climb>0?G.yaw:0;
+  evacLimbs.forEach(function(l){
+    var swing=climb>0?Math.sin(climb*32)*l.side:0;
+    l.arm.rotation.x=climb>0?-1.8+swing*.35:-.1;
+    l.arm.rotation.z=climb?0:l.side*(-.35-Math.sin(t*5)*.14);
+    l.leg.rotation.x=swing*.45;
+  });
+}
+function updateEvac(dt,t){
+  var r=training, p=nextEvacPoint();
+  if(!r.done&&p&&r.phase!=='ready'){
+    if(G.autopilot||G.wantLand||G.landed||G.fuel<=0){ resetEvacCycle(); }
+    else if(r.phase==='retract'){
+      r.step+=dt/.55;
+      if(r.step>=1){ r.aboard++; resetEvacCycle(); sfx('pickup'); }
+    }else{
+      r.paused=!canUseLadder(p);
+      if(!r.paused){
+        r.step+=dt/(r.phase==='lowering'?.8:3.5);
+        r.progress=(r.phase==='lowering'?r.step*.18:.18+r.step*.82)*100;
+        if(r.step>=1){r.phase=r.phase==='lowering'?'climb':'retract';r.step=0;}
+      }
+    }
+  }
+  updateEvacVisual(t);
+}
+function evacDirection(p){
+  var dx=p[0]-G.pos.x,dz=p[1]-G.pos.z;
+  var front=-dx*Math.sin(G.yaw)-dz*Math.cos(G.yaw), right=dx*Math.cos(G.yaw)-dz*Math.sin(G.yaw);
+  return Math.abs(front)>=Math.abs(right)?(front>0?'para frente':'para trás'):(right>0?'para a direita':'para a esquerda');
+}
+function evacText(p){
+  if(training.done) return 'As três pessoas chegaram à base.';
+  if(G.fuel<=0&&!G.landed) return 'Sem combustível · descida de emergência.';
+  if(G.autopilot) return 'Piloto automático · aguarde o pouso.';
+  if(G.landed) return training.aboard?'Decole para buscar quem falta.':'Decole e use o joystick direito para ir até o círculo verde.';
+  if(!p) return 'Todos a bordo. Toque em Voltar à base.';
+  if(training.phase==='retract') return 'Pessoa a bordo · recolhendo a escada.';
+  if(training.paused) return 'Resgate pausado. Volte ao círculo, ajuste a altura e solte os joysticks.';
+  if(training.phase==='lowering') return 'Baixando a escada. Mantenha o helicóptero parado.';
+  if(training.phase==='climb') return 'Pessoa subindo. Mantenha o helicóptero parado.';
+  if(evacDistance(p)>RESCUE_RADIUS) return 'Vá '+evacDirection(p)+' até o círculo verde.';
+  if(G.pos.y<.16) return 'Suba um pouco com o joystick esquerdo.';
+  if(G.pos.y>.60) return 'Desça um pouco com o joystick esquerdo.';
+  if(!evacStable()) return 'Solte os joysticks para estabilizar.';
+  return 'Posição certa. Baixe a escada.';
+}
+function refreshEvac(){
+  var r=training, p=nextEvacPoint(), active=!!r && G.mode==='test';
+  var storm=stormRun(), item=storm&&stormFocus(), crate=item&&item.kind!=='person';
+  $('btnLadder').textContent=crate?'Içar caixa':'Baixar escada';
+  $('btnLadder').classList.toggle('crate',!!crate);
+  $('btnStow').textContent=crate?'Recolher cabo':'Recolher escada';
+  $('rescueGuide').classList.toggle('crate',!!crate);
+  $('rescueProgress').setAttribute('aria-label',crate?'Progresso da coleta pelo guincho':'Progresso do resgate pela escada');
+  $('rescueGuide').classList.toggle('hidden',!active);
+  $('btnLadder').classList.toggle('hidden',!active||r.phase!=='ready'||!canUseLadder(p));
+  $('btnStow').classList.toggle('hidden',!active||r.phase==='ready'||r.phase==='retract');
+  if(!active){refreshStormHud(null);return;}
+  var line=storm?stormGuide(item):evacText(p);
+  if($('rescueText').textContent!==line) $('rescueText').textContent=line;
+  $('rescueGuide').classList.toggle('paused',r.paused);
+  $('rescueProgress').classList.toggle('hidden',r.phase==='ready');
+  $('rescueProgress').value=r.phase==='retract'?100:Math.min(100,r.progress);
+  refreshStormHud(storm);
+}
+$('btnLadder').addEventListener('click',function(){
+  if(training&&!training.done&&training.phase==='ready'&&canUseLadder(nextEvacPoint())){
+    if(stormRun()) startStormPickup(training,stormFocus());
+    else training.phase='lowering';
+    refreshEvac();
+  }
+});
+$('btnStow').addEventListener('click',function(){
+  if(training&&training.phase!=='ready'&&training.phase!=='retract'){
+    if(stormRun()) {
+      if(training.job.kind==='person') training.unstableTime+=2;
+      training.autoBlocked=training.job; training.autoAway=0; resetStormCycle();
+    }
+    else resetEvacCycle();
+    refreshEvac();
+  }
+});
+function trainReset(){
+  var prev=stormRun();
+  training={aboard:0,done:false}; resetEvacCycle(); clearCombat();
+  if(prev){
+    Object.assign(training,{storm:true,assist:prev.assist,delivered:0,used:[false,false,false,false,false],
+      job:null,hold:null,gust:0,windX:0,windZ:0,stableTime:0,unstableTime:0,finalFuel:0,
+      autoBlocked:null,autoAway:0});
+    stormWindAt(0); stormObjects.visible=true; G.armor=100;
+    arScene.background=new THREE.Color(0x8299a9); arScene.fog=new THREE.Fog(0x99aab7,5,16);
+  }else stormObjects.visible=false;
+  G.fuel=100; G.fuelWarned=false; G.timer=0; G.dead=false; G.missionDone=false; G.missionOn=true;
+  G.lockTarget=null; G.lockAmt=0; lesson=-1;
+  resetFlightToBase(); rescueObjects.visible=true;
+  if(stormRun()) stormVisual(0); else updateEvacVisual(0);
+  $('trainingFinish').classList.add('hidden'); $('toast').classList.remove('show'); refreshChrome(); updateHUD(true);
+}
+function beginTraining(storm){
+  enterTest();
+  training=storm?{storm:true,assist:$('stormEasy').checked}:null;
+  orbit.theta=.83; orbit.phi=.91; orbit.dist=storm?2.23:1.98;
+  trainReset();
+}
+function finishTraining(won){
+  training.done=true; training.won=won; G.missionDone=true;
+  $('trainingTitle').textContent=won?'Resgate concluído':'Volte para tentar de novo';
+  $('trainingOutcome').textContent=won?'3 de 3 pessoas resgatadas e entregues na base.':'O combustível acabou antes de completar o resgate.';
+  var storm=stormRun();
+  $('rescueTagEnd').textContent=storm?'RESGATE NA TEMPESTADE':'MISSÃO DE RESGATE';
+  $('stormReport').classList.toggle('hidden',!storm);
+  if(storm){stormResult(); clearTimeout(toastTimer); $('toast').classList.remove('show');}
+  $('trainingFinish').classList.remove('hidden');
+  if(won) sfx('pickup');
+}
+$('btnStartRescue').addEventListener('click',function(){beginTraining(false);});
+$('btnStartStorm').addEventListener('click',function(){beginTraining(true);});
+$('btnTrainAgain').addEventListener('click',trainReset);
+$('btnTrainExit').addEventListener('click',exitToMenu);
 spawnMission();
 
 /* nariz/canhão vistos de dentro da cabine */
@@ -1058,15 +1642,22 @@ function showError(title,msg,next){
 $('errClose').addEventListener('click',function(){ $('errBox').classList.add('hidden'); });
 function refreshChrome(){
   var inGame=G.mode!=='menu';
+  $('ui').classList.toggle('training',!!training&&G.mode==='test');
+  $('ui').classList.toggle('storm',!!stormRun()&&G.mode==='test');
   $('topbar').classList.toggle('hidden',!inGame||G.clean);
   $('guide').classList.toggle('hidden',!(inGame&&G.phase==='placing'&&!G.clean));
   $('controls').classList.toggle('hidden',!(inGame&&G.phase==='placed'&&!G.clean));
-  $('miniWrap').classList.toggle('hidden',!(inGame&&G.phase==='placed'&&!G.clean&&!G.cockpit));
+  $('miniWrap').classList.toggle('hidden',!(inGame&&G.phase==='placed'&&!G.clean&&!G.cockpit&&!training));
   $('hud').classList.toggle('hidden',!(inGame&&G.phase==='placed'&&G.cockpit&&!G.clean));
   $('testBanner').classList.toggle('hidden',!(G.mode==='test'&&!G.clean&&!G.cockpit));
   $('restoreDot').classList.toggle('hidden',!G.clean);
-  $('btnCockpit').textContent=G.cockpit?'⛶ VOLTAR':'⛶ VISÃO DA CABINE';
-  feedQuad.visible=inGame&&G.phase==='placed';
+  var placed=inGame&&G.phase==='placed'&&!G.clean;
+  $('btnCockpit').classList.toggle('hidden',!placed||isLearning(0,1)||!!training);
+  $('btnCockpit').textContent=G.cockpit?'Ver voo':'Cabine';
+  $('btnCockpit').setAttribute('aria-label',G.cockpit?'Sair da cabine e ver o voo':'Abrir cabine');
+  $('flightStrip').classList.toggle('hidden',!placed);
+  refreshFlightLayout();
+  feedQuad.visible=inGame&&G.phase==='placed'&&!training;
   feedBorder.visible=feedQuad.visible&&!G.cockpit;
 }
 function setClean(v){
@@ -1075,10 +1666,44 @@ function setClean(v){
 }
 $('btnClean').addEventListener('click',function(){ initAudio(); setClean(true); });
 $('restoreDot').addEventListener('click',function(){ setClean(false); });
-$('btnCockpit').addEventListener('click',function(){
-  initAudio(); G.cockpit=!G.cockpit; refreshChrome();
-  if(G.cockpit) toast('<b>Visão da cabine.</b> O combate só existe aqui dentro.',2000);
-});
+function toggleCockpit(){
+  if(training||isLearning(0,1)) return;
+  G.cockpit=!G.cockpit;
+  if(G.cockpit&&isLearning(2,2)) lesson=3;
+  refreshChrome();
+}
+$('btnCockpit').addEventListener('click',function(){ initAudio(); toggleCockpit(); });
+
+/* Guia do primeiro voo no modo sem câmera. Não altera missão ou física. */
+var lesson=-1, lessonX=0, lessonZ=0, shownLesson=-2;
+var lessons=[
+  '1/4 · Toque em Decolar.',
+  '2/4 · Empurre o joystick direito para a frente.',
+  '3/4 · Solte o joystick e toque em Cabine.',
+  '4/4 · Toque em Voltar à base. Deixe o piloto automático pousar.',
+  'Piloto automático ligado. Aguarde o pouso.'
+];
+function isLearning(min,max){ return G.mode==='test'&&lesson>=min&&lesson<=max; }
+function setLesson(n){ lesson=n; refreshChrome(); }
+$('learnSkip').addEventListener('click',function(){setLesson(-1);});
+function refreshFlightLayout(){
+  var learning=isLearning(0,4);
+  $('learnFlight').classList.toggle('hidden',!learning);
+  if(lesson!==shownLesson){
+    $('learnText').textContent=learning?lessons[lesson]:''; shownLesson=lesson;
+  }
+  $('btnTurbo').classList.toggle('hidden',learning||G.landed||!!training);
+  $('btnFire').classList.toggle('hidden',learning||!G.cockpit||G.landed);
+  $('btnMissile').classList.toggle('hidden',learning||!G.cockpit||G.landed);
+  // Reserve um espaço fixo para o painel da cabine acima do cenário.
+  if(G.phase==='placed'&&!G.clean){
+    $('flightStrip').style.top=($('topbar').getBoundingClientRect().bottom+7)+'px';
+    var lower=$('flightStrip').getBoundingClientRect().bottom+7;
+    $('miniWrap').style.top=lower+'px'; $('hudExtras').style.top=lower+'px';
+  }
+  updateTakeoffBtn(); refreshEvac();
+}
+
 document.querySelectorAll('[data-close]').forEach(function(b){
   b.addEventListener('click',function(){ $(b.getAttribute('data-close')).classList.add('hidden'); });
 });
@@ -1089,7 +1714,10 @@ $('btnMenu').addEventListener('click',function(){
   $('panelMenu').classList.remove('hidden');
 });
 $('mHow').addEventListener('click',function(){
-  $('panelMenu').classList.add('hidden'); $('panelHow').classList.remove('hidden');
+  $('panelMenu').classList.add('hidden');
+  if(stormRun()){ toast('Círculos verdes: pessoas. C: combustível. +: reparo. Paire no círculo para baixar a escada ou o gancho. Reduza a velocidade nas rajadas.',5600); return; }
+  if(training){ toast('Siga o círculo verde, baixe a escada e fique parado. Leve as três pessoas à base.',3400); return; }
+  $('panelHow').classList.remove('hidden');
 });
 $('btnHowStart').addEventListener('click',function(){ initAudio(); $('panelHow').classList.remove('hidden'); });
 $('mClean').addEventListener('click',function(){ $('panelMenu').classList.add('hidden'); setClean(true); });
@@ -1106,7 +1734,9 @@ $('mQuality').addEventListener('click',function(){
   toast('Qualidade: <b>'+G.quality.toUpperCase()+'</b>',1500);
 });
 $('mRestart').addEventListener('click',function(){
-  $('panelMenu').classList.add('hidden'); resetMission(true);
+  $('panelMenu').classList.add('hidden');
+  if(training){ trainReset(); return; }
+  resetMission(true);
   toast('<b>Missão reiniciada.</b> Boa caçada, piloto.',2200);
 });
 $('mExit').addEventListener('click',function(){
@@ -1152,15 +1782,17 @@ function makeStick(el,onMove){
     onMove(nx,ny);
   }
   el.addEventListener('pointerdown',function(e){
+    if(pid!==null) return;
     initAudio(); pid=e.pointerId; el.setPointerCapture(pid); handle(e); e.preventDefault();
   });
   el.addEventListener('pointermove',function(e){ if(e.pointerId===pid) handle(e); });
   function end(e){ if(e.pointerId===pid){ pid=null; setKnob(0,0); onMove(0,0); } }
-  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  releaseTouch(el,end);
 }
 function cancelAutopilotByInput(){
   if(G.autopilot){ G.autopilot=false; $('btnReturn').classList.remove('active');
-    toast('Piloto automático <b>cancelado</b> — comando é seu.',1800); }
+    if(isLearning(4,4)) setLesson(3);
+    toast('Piloto automático <b>cancelado</b>: comando é seu.',1800); }
 }
 makeStick($('stickL'),function(x,y){
   if(Math.abs(x)>0.15||Math.abs(y)>0.15) cancelAutopilotByInput();
@@ -1177,7 +1809,7 @@ function holdButton(el,on,off){
     el.classList.add('held'); on(); e.preventDefault();
   });
   function end(e){ if(e.pointerId===pid){ pid=null; el.classList.remove('held'); if(off)off(); } }
-  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  releaseTouch(el,end);
   el.addEventListener('contextmenu',function(e){ e.preventDefault(); });
 }
 holdButton($('btnFire'),function(){ G.input.fire=true; },function(){ G.input.fire=false; });
@@ -1194,6 +1826,7 @@ $('btnTakeoff').addEventListener('click',function(){
 $('btnReturn').addEventListener('click',function(){
   initAudio();
   if(G.landed) return;
+  if(isLearning(3,3)) setLesson(4);
   G.autopilot=true; G.autoPhase=0; G.wantLand=false;
   $('btnReturn').classList.add('active');
   toast('<b>Voltando pra base</b> no piloto automático. Mexa nos sticks para cancelar.',2600);
@@ -1208,7 +1841,7 @@ function setHeliScale(s,silent){
 /* teclado (extra no computador) */
 window.addEventListener('keydown',function(e){
   G.keys[e.code]=true; initAudio();
-  if(e.code==='KeyC'&&G.phase==='placed'){ G.cockpit=!G.cockpit; refreshChrome(); }
+  if(e.code==='KeyC'&&!e.repeat&&G.phase==='placed'&&!training) toggleCockpit();
   if(e.code==='KeyF') launchMissile();
   if(e.code==='Space') e.preventDefault();
 });
@@ -1228,12 +1861,16 @@ function keyboardInput(){
 }
 var stickActiveL=false,stickActiveR=false,fireHeld=false,turboHeld=false;
 $('stickL').addEventListener('pointerdown',function(){stickActiveL=true;});
-window.addEventListener('pointerup',function(){stickActiveL=false;stickActiveR=false;});
+function releaseTouch(el, fn){
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(type){el.addEventListener(type,fn);});
+}
+releaseTouch($('stickL'),function(){stickActiveL=false;});
+releaseTouch($('stickR'),function(){stickActiveR=false;});
 $('stickR').addEventListener('pointerdown',function(){stickActiveR=true;});
 $('btnFire').addEventListener('pointerdown',function(){fireHeld=true;});
-$('btnFire').addEventListener('pointerup',function(){fireHeld=false;});
+releaseTouch($('btnFire'),function(){fireHeld=false;});
 $('btnTurbo').addEventListener('pointerdown',function(){turboHeld=true;});
-$('btnTurbo').addEventListener('pointerup',function(){turboHeld=false;});
+releaseTouch($('btnTurbo'),function(){turboHeld=false;});
 
 /* câmera orbital do modo teste (arrastar + pinça + roda) */
 var orbit={theta:0.7,phi:1.02,dist:2.6,pointers:{},pinch:0};
@@ -1462,9 +2099,10 @@ function processXRFrame(frame){
 var viewPose={pos:new THREE.Vector3(),quat:new THREE.Quaternion(),proj:null,valid:false};
 
 /* ---------------- modos: teste / sair ---------------- */
-function startTest(){
+function enterTest(){
   initAudio();
-  G.mode='test'; G.phase='placed'; G.cockpit=false; G.clean=false;
+  G.mode='test'; G.phase='placed'; G.cockpit=false; G.clean=false; lesson=0;
+  orbit.theta=.7; orbit.phi=1.02; orbit.dist=2.6;
   $('startScreen').classList.add('hidden');
   testGround.visible=true;
   arScene.background=new THREE.Color(0xb9cdd9);
@@ -1472,12 +2110,15 @@ function startTest(){
   baseGroup.matrixAutoUpdate=true;
   baseGroup.position.set(0,0,0); baseGroup.rotation.set(0,0.5,0); baseGroup.scale.setScalar(1);
   baseGroup.visible=true; reticle.visible=false;
-  resetFlightToBase(); resetMission(false);
-  setStatus('Modo teste: arraste para girar a câmera. Não é RA de verdade.','');
-  toast('<b>Modo teste</b> (sem câmera). Arraste para olhar em volta e toque em <b>DECOLAR</b>.',3400);
+}
+function startTest(){
+  training=null; rescueObjects.visible=false;
+  enterTest(); resetMission(false);
+  setStatus('Teste · sem câmera','ok');
   refreshChrome();
 }
 function exitToMenu(){
+  training=null; rescueObjects.visible=false; $('trainingFinish').classList.add('hidden');
   G.cockpit=false; G.clean=false;
   if(G.mode==='ar'&&xrSession){ xrSession.end(); return; }  // onSessionEnd mostra o início
   G.mode='menu'; G.phase='menu';
@@ -1505,27 +2146,58 @@ function resetMission(announce){
   G.score=0;G.kills=0;G.rescued=0;G.aboard=0;G.prioDown=0;
   G.timer=0;G.missionOn=true;G.missionDone=false;G.dead=false;G.fuelWarned=false;
   G.lockTarget=null;G.lockAmt=0;
+  if(isLearning(0,4)) lesson=0;
   spawnMission(); resetFlightToBase();
+  if(G.phase==='placed') refreshChrome();
   if(announce) updateHUD(true);
 }
 function updateTakeoffBtn(){
   var b=$('btnTakeoff');
   b.textContent=G.landed?'DECOLAR':'POUSAR';
   b.classList.toggle('land',!G.landed);
+  var canLand=!G.landed&&Math.hypot(G.pos.x,G.pos.z)<0.42&&!G.autopilot&&!G.wantLand;
+  b.classList.toggle('hidden',!G.landed&&(!canLand||isLearning(0,4)));
+  $('btnReturn').classList.toggle('hidden',G.landed||isLearning(0,2));
   $('btnReturn').disabled=G.landed;
+  $('btnReturn').textContent=G.autopilot?'Voltando…':'Voltar à base';
 }
 function takeoff(){
   if(!G.landed||G.dead) return;
   if(G.fuel<=0){ toast('<b>Sem combustível.</b> Reinicie a missão no menu.',2600); sfx('empty'); return; }
   G.landed=false; G.wantLand=false; G.vel.y=0.55;
-  updateTakeoffBtn();
-  toast('Decolando! Stick direito pra frente, esquerdo pra subir.',2400);
+  if(isLearning(0,0)){ lessonX=G.pos.x; lessonZ=G.pos.z; setLesson(1); }
+  else refreshChrome();
 }
 function onLanded(){
+  var landingSpeed=-G.vel.y;
   G.landed=true; G.vel.set(0,0,0); G.pos.y=0;
   G.autopilot=false; $('btnReturn').classList.remove('active');
-  updateTakeoffBtn();
+  if(isLearning(4,4)) setLesson(-1);
+  else refreshChrome();
   var distBase=Math.hypot(G.pos.x,G.pos.z);
+  if(training){
+    var storm=stormRun();
+    if(storm){
+      resetStormCycle(); storm.hold=null;
+      if(distBase<.42){
+        var saved=storm.aboard; storm.delivered+=saved; storm.aboard=0; storm.finalFuel=G.fuel;
+        G.fuel=100; G.fuelWarned=false; G.armor=100;
+        if(storm.delivered===RESCUE_POINTS.length) finishTraining(true);
+        else toast(saved?saved+' '+(saved===1?'pessoa entregue':'pessoas entregues')+'. Helicóptero reabastecido e reparado.':'Base · reabastecido e reparado.',2400);
+      }else if(G.fuel<=0){ storm.finalFuel=0; finishTraining(false); }
+      else{
+        if(landingSpeed>.44) G.armor=Math.max(10,G.armor-18);
+        toast('Pouso fora da base. Sem reabastecimento ou reparo aqui.',2400);
+      }
+      updateHUD(true); return;
+    }
+    resetEvacCycle();
+    if(distBase<.42){
+      G.fuel=100; G.fuelWarned=false;
+      if(training.aboard===RESCUE_POINTS.length) finishTraining(true);
+    }else if(G.fuel<=0){ finishTraining(false); }
+    updateHUD(true); return;
+  }
   if(distBase<0.42){
     var delivered=G.aboard;
     if(delivered>0){
@@ -1582,12 +2254,20 @@ function updateFlight(dt,t){
   padLights.forEach(function(b,i){
     b.material.emissiveIntensity=1.4+Math.sin(t*3.2-i*0.63)*1.1;
   });
-  if(baseGroup.userData.sock) baseGroup.userData.sock.rotation.y=Math.sin(t*2.3)*0.35;
+  var storm=stormRun(), sock=baseGroup.userData.sock;
+  if(storm) stormWindAt(G.timer);
+  if(sock&&storm){
+    var downwind=new THREE.Vector3(storm.windX,0,storm.windZ).normalize();
+    sock.position.set(.55+downwind.x*.078,.40,-.36+downwind.z*.078);
+    sock.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),downwind.setY(-.27+.19*storm.gust).normalize());
+  }else if(sock){sock.position.set(.63,.40,-.36);sock.rotation.set(0,Math.sin(t*2.3)*.35,Math.PI/2.25);}
   if(G.phase!=='placed') return;
+  if(isLearning(1,1)&&inp.ry < -0.15&&Math.hypot(G.pos.x-lessonX,G.pos.z-lessonZ)>.10) setLesson(2);
 
   if(!G.landed&&G.missionOn&&!G.missionDone&&!G.dead){
     G.timer+=dt;
-    G.fuel=Math.max(0,G.fuel-dt*(inp.turbo?0.72:0.40));
+    G.fuel=Math.max(0,G.fuel-dt*(storm?(1.02+storm.gust*.32):inp.turbo&&!training?0.72:0.40));
+    if(training&&G.fuel<=0&&G.autopilot){ G.autopilot=false; $('btnReturn').classList.remove('active'); }
     if(G.fuel<25&&G.fuel>0){ lowFuelBeep-=dt; if(lowFuelBeep<=0){ sfx('alarm'); lowFuelBeep=2.2; } }
     if(G.fuel<=0&&!G.fuelWarned){ G.fuelWarned=true;
       toast('<b>Combustível acabou!</b> Descida de emergência…',3400); }
@@ -1601,13 +2281,14 @@ function updateFlight(dt,t){
   }else if(G.autopilot){
     updateAutopilot(dt);
   }else{
-    var maxSpeed=inp.turbo?2.05:1.18;
+    var maxSpeed=storm?(G.armor<35?.59:.80):training?.77:inp.turbo?2.05:1.18;
     var wish=new THREE.Vector3()
       .addScaledVector(f,-inp.ry).addScaledVector(r,inp.rx);
     if(wish.lengthSq()>1) wish.normalize();
     wish.multiplyScalar(maxSpeed);
-    G.vel.x=damp(G.vel.x,wish.x,1.55,dt);
-    G.vel.z=damp(G.vel.z,wish.z,1.55,dt);
+    if(storm) stormDrift(dt,wish,inp);
+    G.vel.x=damp(G.vel.x,wish.x,training?3.6:1.55,dt);
+    G.vel.z=damp(G.vel.z,wish.z,training?3.6:1.55,dt);
     var vyT=-inp.ly*0.78;
     if(G.wantLand) vyT=-0.42;
     if(G.fuel<=0||G.dead) vyT=-0.55;
@@ -1809,7 +2490,7 @@ function updateWeapons(dt){
   }
 }
 function launchMissile(){
-  if(G.phase!=='placed'||G.landed||G.dead) return;
+  if(training||G.phase!=='placed'||G.landed||G.dead) return;
   if(G.missileCd>0) return;
   if(G.missiles<=0){ sfx('empty'); toast('<b>Sem mísseis.</b> Pouse na base para recarregar.',2400); return; }
   if(!G.lockTarget||G.lockAmt<1){
@@ -1980,35 +2661,24 @@ var hudCd=0;
 function updateHUD(force){
   $('hudTimer').textContent=fmtTime(G.timer);
   $('hudScore').textContent=G.score;
-  $('fuelFill').style.width=G.fuel+'%';
-  $('armorFill').style.width=G.armor+'%';
-  $('fuelNum').textContent=Math.round(G.fuel)+'%';
   $('armorNum').textContent=Math.round(G.armor)+'%';
-  $('barFuel').classList.toggle('low',G.fuel<25);
   $('barArmor').classList.toggle('low',G.armor<30);
   $('ammoNum').textContent=G.ammo;
   $('missileNum').textContent=G.missiles;
-  $('rescueNum').textContent=G.rescued+'/6';
-  $('aboardNum').textContent=G.aboard;
-  $('altNum').textContent=Math.round(G.pos.y*ALT_SCALE);
+  $('flightFuel').textContent=Math.round(G.fuel)+'%';
+  $('flightFuel').classList.toggle('warn',G.fuel<25);
+  $('flightAlt').textContent=Math.round(G.pos.y*ALT_SCALE)+' m';
   $('spdNum').textContent=Math.round(Math.hypot(G.vel.x,G.vel.z)*WORLD_SCALE*1.9);
   var heading=(((-G.yaw)*180/Math.PI)%360+360)%360;
   var card=['N','NE','L','SE','S','SO','O','NO'][Math.round(heading/45)%8];
-  $('compass').textContent='··· '+card+' '+Math.round(heading)+'° ···';
-  var obj,sub;
-  if(G.missionDone){ obj='MISSÃO CUMPRIDA'; sub='Continue voando ou reinicie no menu.'; }
-  else if(G.dead){ obj='HELICÓPTERO PERDIDO'; sub='Reinicie a missão no menu.'; }
-  else if(G.landed&&G.timer===0){ obj='Decole e cumpra a missão';
-    sub='Destrua 4 alvos prioritários · resgate 6 soldados'; }
-  else{
-    obj='Alvos prioritários '+G.prioDown+'/'+G.prioTotal+' · Resgates '+G.rescued+'/6'+(G.aboard?' ('+G.aboard+' a bordo)':'');
-    sub=G.fuel<25?'Combustível baixo — volte pra base!':
-        (G.aboard>=4?'Cabine cheia: pouse na base para entregar.':
-        'Vermelho prioritário · Verde resgate · Azul base');
-  }
-  $('objMain').textContent=obj; $('objSub').textContent=sub;
-  $('warn').classList.toggle('hidden',!(G.fuel<25&&!G.landed));
-  $('warn').textContent=G.fuel<=0?'SEM COMBUSTÍVEL':'COMBUSTÍVEL BAIXO';
+  $('compass').textContent=card+' '+Math.round(heading)%360+'°';
+  var obj=G.missionDone?'Missão cumprida':G.dead?'Voo encerrado':
+    G.fuel<=0?'Sem combustível':G.autopilot?'Voltando à base':G.fuel<25?'Combustível baixo: volte à base':
+    G.landed&&G.timer===0?'Pronto para decolar':
+    'Alvos '+G.prioDown+'/'+G.prioTotal+' · Resgates '+G.rescued+'/6'+(G.aboard?' · A bordo '+G.aboard+'/4':'');
+  var storm=stormRun();
+  $('flightTask').textContent=storm?('A bordo '+storm.aboard+' · Base '+storm.delivered+'/3'):training?(training.won?'Resgate concluído':'A bordo '+training.aboard+'/3'):obj;
+  updateTakeoffBtn();
   var ring=$('lockRing');
   if(G.lockTarget){
     ring.style.opacity=1;
@@ -2020,28 +2690,30 @@ function updateHUD(force){
   }else{
     ring.style.opacity=0; $('lockTxt').classList.add('hidden');
   }
-  if(!G.cockpit){
-    var st=G.landed?'Pousado na base — toque em DECOLAR.':
-      (G.autopilot?'Piloto automático: voltando pra base…':
-      'Voando · combustível '+Math.round(G.fuel)+'% · pontos '+G.score);
-    if(G.mode==='test'&&G.landed) st='Modo teste · pousado — toque em DECOLAR.';
-    setStatus(st,G.fuel<25&&!G.landed?'err':'ok');
-  }else{
-    setStatus('Visão da cabine — combate ao vivo.','ok');
+  if(G.phase==='placed'){
+    var status=storm?'Tempestade · sem câmera':training?'Resgate · sem câmera':(G.mode==='test'?'Teste · sem câmera':'Realidade aumentada');
+    setStatus(status,G.fuel<25&&!G.landed?'err':'ok');
   }
+  refreshFlightLayout();
+  updateMarkerSpace();
 }
 /* marcadores projetados na HUD da cabine */
-var markerPool=[];
+var markerPool=[], markerAvoid=[];
+function updateMarkerSpace(){
+  if(!G.cockpit||G.clean) return;
+  markerAvoid=['topbar','flightStrip','hudExtras','actions','centerBtns','stickL','stickR','crosshair','lockTxt']
+    .map(function(id){return $(id).getBoundingClientRect();})
+    .filter(function(r){return r.width>0&&r.height>0;});
+}
 function updateMarkers(){
   var box=$('markers');
-  if(!G.cockpit||G.clean){ box.innerHTML=''; markerPool=[]; return; }
+  if(!G.cockpit||G.clean){ $('targetCue').classList.add('hidden'); if(markerPool.length){box.textContent=''; markerPool=[];} return; }
   var items=[];
   enemies.forEach(function(e){
     if(e.alive&&e.priority) items.push({pos:enemyCenter(e),cls:'prio',label:e.name.toUpperCase()});
   });
   rescues.forEach(function(r){
-    if(!r.done&&r.count>0) items.push({pos:r.group.position.clone().setY(4),cls:'rescue',
-      label:'RESGATE ×'+r.count});
+    if(!r.done&&r.count>0) items.push({pos:r.group.position.clone().setY(4),cls:'rescue',label:'RESGATE ×'+r.count});
   });
   items.push({pos:new THREE.Vector3(0,10,0),cls:'base',label:'BASE'});
   while(markerPool.length<items.length){
@@ -2050,20 +2722,40 @@ function updateMarkers(){
     box.appendChild(d); markerPool.push(d);
   }
   var cp=combatPos(), W=window.innerWidth, H=window.innerHeight;
+  var viewWidth=G.mode==='test'?W:H*16/9*1.03, viewHeight=G.mode==='test'?H:H*1.03;
+  var cue=$('targetCue'), locked=G.lockTarget;
+  var vLock=G.phase==='placed'&&!G.dead&&!G.landed&&locked&&locked.alive&&G.lockAmt>=1?enemyCenter(locked).project(cockpitCam):null;
+  if(vLock&&vLock.z>=-1&&vLock.z<=1){
+    cue.style.left=(W/2+vLock.x*viewWidth/2)+'px';
+    cue.style.top=(H/2-vLock.y*viewHeight/2)+'px';
+    cue.classList.remove('hidden');
+  }else cue.classList.add('hidden');
+  var baseFirst=G.autopilot||G.fuel<25||G.aboard>=4;
+  var candidates=[];
   items.forEach(function(it,i){
-    var el=markerPool[i];
-    var v=it.pos.clone().project(cockpitCam);
-    var behind=v.z>1||v.z<-1;
-    var dist=Math.round(cp.distanceTo(it.pos));
-    el.className='marker '+it.cls;
-    el.style.display=behind?'none':'block';
-    if(behind) return;
-    var x=clamp((v.x*0.5+0.5)*W,74,W-74);
-    var y=clamp((-v.y*0.5+0.5)*H,120,H-170);
-    el.style.left=x+'px'; el.style.top=y+'px';
-    el.querySelector('.dist').textContent=it.label+' · '+dist+' m';
+    var el=markerPool[i], v=it.pos.clone().project(cockpitCam);
+    if(v.z>1||v.z<-1){el.style.display='none';return;}
+    var x=W/2+v.x*viewWidth/2, y=H/2-v.y*viewHeight/2;
+    candidates.push({it:it,el:el,x:x,y:y,dist:Math.round(cp.distanceTo(it.pos)),
+      order:Math.hypot((x-W/2)/W,(y-H/2)/H)+(it.cls==='base'&&baseFirst?-10:0)});
   });
   for(var j=items.length;j<markerPool.length;j++) markerPool[j].style.display='none';
+  candidates.sort(function(a,b){return a.order-b.order;});
+  var used=markerAvoid.slice(), shown=0;
+  candidates.forEach(function(c){
+    var el=c.el, label=el.querySelector('.dist'), text=c.it.label+' · '+c.dist+' m';
+    if(shown>=3){el.style.display='none';return;}
+    el.className='marker '+c.it.cls+(shown===0?' is-primary':'');
+    el.style.display='block';
+    if(label.textContent!==text) label.textContent=text;
+    var w=el.offsetWidth/2, h=el.offsetHeight/2;
+    var x=clamp(c.x,w+10,W-w-10), y=clamp(c.y,h+8,H-h-24);
+    var r={left:x-w,right:x+w,top:y-h,bottom:y+h};
+    function clear(rect){return !used.some(function(u){return rect.left<u.right+6&&rect.right>u.left-6&&rect.top<u.bottom+5&&rect.bottom>u.top-5;});}
+    // Nunca mova o marcador pela tela a ponto de sugerir outra direção.
+    if(Math.abs(x-c.x)>W*.32||Math.abs(y-c.y)>H*.26||!clear(r)){el.style.display='none';return;}
+    el.style.left=x+'px'; el.style.top=y+'px'; used.push(r); shown++;
+  });
 }
 
 /* ---------------- quad da telinha / cabine ---------------- */
@@ -2082,10 +2774,11 @@ function placeFeedQuad(){
   if(G.cockpit){
     qh=hVis*1.03; qw=qh*16/9; ox=0; oy=0;
   }else{
-    var fw=Math.min(0.38,250/window.innerWidth);
-    qw=wVis*fw; qh=qw*9/16;
-    ox=wVis/2-qw/2-wVis*(10/window.innerWidth);
-    oy=hVis/2-hVis*(68/window.innerHeight)-qh/2;
+    var rect=$('miniFrame').getBoundingClientRect();
+    if(!rect.width) return;
+    qw=wVis*rect.width/window.innerWidth; qh=hVis*rect.height/window.innerHeight;
+    ox=wVis*((rect.left+rect.width/2)/window.innerWidth-.5);
+    oy=hVis*(.5-(rect.top+rect.height/2)/window.innerHeight);
   }
   _off.set(ox,oy,-d).applyQuaternion(quat);
   feedQuad.position.copy(pos).add(_off);
@@ -2104,7 +2797,17 @@ function frame(time,xrFrame){
   try{
     if(G.mode==='ar') processXRFrame(xrFrame);
     if(G.mode==='test'){
-      var target=new THREE.Vector3(G.pos.x*0.55,0.35+G.pos.y*0.5,G.pos.z*0.55);
+      var target=training?new THREE.Vector3():new THREE.Vector3(G.pos.x*0.55,0.35+G.pos.y*0.5,G.pos.z*0.55);
+      if(training){
+        var mark=nextEvacPoint();
+        target.set(G.pos.x,.12+G.pos.y*.44,G.pos.z);
+        if(mark){
+          target.x+=clamp(mark[0]-G.pos.x,-1,1)*.27;
+          target.z+=clamp(mark[1]-G.pos.z,-1,1)*.27;
+        }
+        if(innerWidth>innerHeight&&innerHeight<560) target.y+=stormRun()&&training.phase!=='ready'?.34:.12;
+        target.applyMatrix4(baseGroup.matrixWorld);
+      }
       camera.position.set(
         target.x+Math.sin(orbit.theta)*Math.sin(orbit.phi)*orbit.dist,
         target.y+Math.cos(orbit.phi)*orbit.dist,
@@ -2112,15 +2815,21 @@ function frame(time,xrFrame){
       camera.lookAt(target);
     }
     updateFlight(dt,elapsed);
-    if(G.phase==='placed'){
+    var fullTest=G.mode==='test'&&G.cockpit;
+    var cockpitAspect=fullTest?window.innerWidth/window.innerHeight:16/9;
+    if(cockpitCam.aspect!==cockpitAspect){cockpitCam.aspect=cockpitAspect; cockpitCam.updateProjectionMatrix();}
+    if(G.phase==='placed'&&training){ if(stormRun()) updateStormEvac(dt,elapsed); else updateEvac(dt,elapsed); }
+    if(G.phase==='placed'&&!training){
       updateCockpitCamera(dt);
       updateWeapons(dt);
       updateCombat(dt,elapsed);
       // renderiza o combate para a textura da cabine (sem a pose do celular)
       renderer.xr.enabled=false;
-      renderer.setRenderTarget(feedRT);
-      renderer.render(combatScene,cockpitCam);
-      renderer.setRenderTarget(null);
+      if(!fullTest){
+        renderer.setRenderTarget(feedRT);
+        renderer.render(combatScene,cockpitCam);
+        renderer.setRenderTarget(null);
+      }
       renderer.xr.enabled=true;
     }
     placeFeedQuad();
@@ -2129,7 +2838,8 @@ function frame(time,xrFrame){
     updateMarkers();
     updateAudio(dt);
     autoQuality(dt);
-    renderer.render(arScene,camera);
+    if(fullTest) renderer.render(combatScene,cockpitCam);
+    else renderer.render(arScene,camera);
   }catch(err){
     if(window.console) console.error(err);
   }

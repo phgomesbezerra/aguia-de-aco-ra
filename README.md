@@ -1,13 +1,11 @@
 # 🚁 Águia de Aço RA
 
-[![Helicóptero decolando sobre o heliponto no modo teste sem câmera.](docs/imagens/voo-sem-camera.webp)](docs/imagens/voo-sem-camera.webp)
-
-*Decolagem no modo teste sem câmera. Clique na imagem para ampliar.*
+![Capa do Águia de Aço RA](assets/capa.jpg)
 
 **Combate de helicóptero em realidade aumentada de verdade** — direto no Chrome do Android, sem instalar nada.
 
 ### ▶️ Jogar agora
-**[Jogar no navegador](https://phgomesbezerra.github.io/aguia-de-aco-ra/)**
+**https://phgomesbezerra.github.io/aguia-de-aco-ra/**
 
 > Requer Chrome no Android com ARCore (Serviços do Google Play para RA) e permissão de câmera. Sem ARCore, use o **modo teste sem câmera** dentro do próprio jogo.
 
@@ -20,13 +18,9 @@
 3. **Combate só na cabine** — no ambiente real só existem a base e o helicóptero. Inimigos, mira e HUD vivem na telinha ao vivo da câmera do helicóptero e na visão da cabine em tela cheia.
 4. **Cumpra a missão** — destrua alvos prioritários, resgate soldados voando baixo e devolva-os à base, gerencie combustível, munição e blindagem, e pouse na plataforma para reabastecer, reparar e recarregar.
 
-## Visão da cabine
+## ⛈️ Modo Resgate na Tempestade
 
-[![Painel da cabine com mira, marcadores de missão e indicadores, no modo teste.](docs/imagens/visao-da-cabine.webp)](docs/imagens/visao-da-cabine.webp)
-
-*Captura do modo teste sem câmera, não da realidade aumentada.*
-
-**Teste:** o jogo publicado abriu, decolou e mostrou a visão da cabine no Chrome de computador, sem câmera. A câmera, a detecção do piso e a sessão WebXR ainda não foram validadas num Android físico.
+Resgate sob vento forte, sem câmera: escolha **Iniciante** (soltar o stick ajuda a segurar a posição) ou **Manual** (corrija a deriva na mão). A biruta do painel mostra de onde o vento vem e para onde empurra. Fique baixo e estável no círculo por ~1 segundo e a **escada ou o guincho baixa sozinho** — perdeu a posição, a coleta pausa e retoma ao estabilizar. Caixas de suprimento repõem combustível (C) e estrutura (+); voar rápido nas rajadas desgasta o helicóptero. Nota final de 0 a 100: entregas 55, estabilidade 35, combustível 10.
 
 ## Controles
 
