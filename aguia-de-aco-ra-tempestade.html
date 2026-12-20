@@ -470,7 +470,7 @@ button{min-height:48px}
     <div class="card">
       <span id="rescueTag">PRÉVIA DE JOGO · SEM CÂMERA</span>
       <h1>ÁGUIA DE AÇO <span>RA</span></h1>
-<section id="stormIntro" aria-labelledby="stormHeading"><h2 id="stormHeading">Resgate na Tempestade</h2><p>Três pessoas, duas caixas e rajadas de vento. No modo iniciante, solte o joystick direito para manter a posição.</p><fieldset><legend>Controle do vento</legend><div class="stormChoices"><label class="stormChoice"><input type="radio" name="stormFlight" id="stormEasy" checked> Iniciante</label><label class="stormChoice"><input type="radio" name="stormFlight" id="stormManual"> Manual</label></div></fieldset><button id="btnStartStorm" class="bigbtn">VOAR NA TEMPESTADE</button></section>
+<section id="stormIntro" aria-labelledby="stormHeading"><h2 id="stormHeading">Resgate na Tempestade</h2><p>Três pessoas, duas caixas e rajadas de vento. Escada e guincho automáticos ao pairar dentro do círculo. No modo iniciante, solte o joystick direito para manter a posição.</p><fieldset><legend>Controle do vento</legend><div class="stormChoices"><label class="stormChoice"><input type="radio" name="stormFlight" id="stormEasy" checked> Iniciante</label><label class="stormChoice"><input type="radio" name="stormFlight" id="stormManual"> Manual</label></div></fieldset><button id="btnStartStorm" class="bigbtn">VOAR NA TEMPESTADE</button></section>
       <button id="btnStartRescue" class="bigbtn">MISSÃO DE RESGATE</button>
       <button id="btnStartTest" class="bigbtn">MODO TESTE SEM CÂMERA</button>
       <button id="btnStartAR" class="bigbtn">INICIAR EM RA</button>
@@ -1302,7 +1302,31 @@ function stormFocus(){
   return stormNearest(true);
 }
 function stormName(item){return item.kind==='fuel'?'combustível':item.kind==='repair'?'reparo':'pessoa';}
-function resetStormCycle(){resetEvacCycle(); training.job=null; stormWinch.visible=false;}
+function resetStormDwell(r){r.autoTarget=null; r.autoDwell=0;}
+function resetStormCycle(){resetEvacCycle(); training.job=null; resetStormDwell(training); stormWinch.visible=false;}
+function startStormPickup(r,item){
+  r.job=item; r.phase='lowering'; resetStormDwell(r);
+}
+function updateStormAutoPickup(r,dt){
+  // Uma coleta recolhida manualmente só rearma depois de sair da área.
+  if(r.autoBlocked){
+    if(evacDistance(r.autoBlocked.point)>RESCUE_RADIUS+.06){
+      r.autoAway+=dt;
+      if(r.autoAway>=.35){ r.autoBlocked=null; r.autoAway=0; }
+    }else r.autoAway=0;
+  }
+  if(r.done||r.phase!=='ready'||document.hidden||!$('panelMenu').classList.contains('hidden')){
+    resetStormDwell(r); return;
+  }
+  var item=stormFocus();
+  if(!item||item===r.autoBlocked||!canUseLadder(item.point)){
+    resetStormDwell(r); return;
+  }
+  // Cada ponto precisa de 0,9 s contínuo na posição, altura e velocidade certas.
+  if(item!==r.autoTarget){r.autoTarget=item; r.autoDwell=0;}
+  r.autoDwell+=dt;
+  if(r.autoDwell>=.9) startStormPickup(r,item);
+}
 function stormWindAt(t){
   var r=stormRun();
   // Os intervalos de vento leve permitem içar sem ajuda; as rajadas exigem correção.
@@ -1357,6 +1381,7 @@ function stormVisual(t){
 }
 function updateStormEvac(dt,t){
   var r=stormRun(), job=r.job;
+  updateStormAutoPickup(r,dt);
   if(!r.done&&job&&r.phase!=='ready'){
     if(G.autopilot||G.wantLand||G.landed||G.fuel<=0){
       if(job.kind==='person') r.unstableTime+=2;
@@ -1407,7 +1432,8 @@ function stormGuide(item){
   if(G.pos.y<.16) return 'Suba um pouco com o joystick esquerdo.';
   if(G.pos.y>.60) return 'Desça um pouco com o joystick esquerdo.';
   if(!evacStable()) return r.gust>.59?'Rajada no círculo. Espere o vento aliviar e estabilize.':'Solte os joysticks para estabilizar.';
-  return crate?'Posição certa · caixa de '+stormName(item)+'.':'Posição certa. Baixe a escada.';
+  if(item===r.autoBlocked) return 'Automático suspenso. Use o botão ou saia do círculo e volte.';
+  return crate?'Mantenha o voo estável. O gancho baixa sozinho.':'Mantenha o voo estável. A escada baixa sozinha.';
 }
 function refreshStormHud(r){
   var visible=!!r&&!G.clean&&G.mode==='test';
@@ -1531,13 +1557,17 @@ function refreshEvac(){
 }
 $('btnLadder').addEventListener('click',function(){
   if(training&&!training.done&&training.phase==='ready'&&canUseLadder(nextEvacPoint())){
-    if(stormRun()) training.job=stormFocus();
-    training.phase='lowering'; refreshEvac();
+    if(stormRun()) startStormPickup(training,stormFocus());
+    else training.phase='lowering';
+    refreshEvac();
   }
 });
 $('btnStow').addEventListener('click',function(){
   if(training&&training.phase!=='ready'&&training.phase!=='retract'){
-    if(stormRun()) { if(training.job.kind==='person') training.unstableTime+=2; resetStormCycle(); }
+    if(stormRun()) {
+      if(training.job.kind==='person') training.unstableTime+=2;
+      training.autoBlocked=training.job; training.autoAway=0; resetStormCycle();
+    }
     else resetEvacCycle();
     refreshEvac();
   }
@@ -1547,7 +1577,8 @@ function trainReset(){
   training={aboard:0,done:false}; resetEvacCycle(); clearCombat();
   if(prev){
     Object.assign(training,{storm:true,assist:prev.assist,delivered:0,used:[false,false,false,false,false],
-      job:null,hold:null,gust:0,windX:0,windZ:0,stableTime:0,unstableTime:0,finalFuel:0});
+      job:null,hold:null,gust:0,windX:0,windZ:0,stableTime:0,unstableTime:0,finalFuel:0,
+      autoBlocked:null,autoAway:0});
     stormWindAt(0); stormObjects.visible=true; G.armor=100;
     arScene.background=new THREE.Color(0x8299a9); arScene.fog=new THREE.Fog(0x99aab7,5,16);
   }else stormObjects.visible=false;
@@ -1684,7 +1715,7 @@ $('btnMenu').addEventListener('click',function(){
 });
 $('mHow').addEventListener('click',function(){
   $('panelMenu').classList.add('hidden');
-  if(stormRun()){ toast('Círculos verdes: pessoas. C: combustível. +: reparo. Solte os joysticks para içar. Reduza a velocidade nas rajadas.',5600); return; }
+  if(stormRun()){ toast('Círculos verdes: pessoas. C: combustível. +: reparo. Paire no círculo para baixar a escada ou o gancho. Reduza a velocidade nas rajadas.',5600); return; }
   if(training){ toast('Siga o círculo verde, baixe a escada e fique parado. Leve as três pessoas à base.',3400); return; }
   $('panelHow').classList.remove('hidden');
 });
@@ -2774,7 +2805,7 @@ function frame(time,xrFrame){
           target.x+=clamp(mark[0]-G.pos.x,-1,1)*.27;
           target.z+=clamp(mark[1]-G.pos.z,-1,1)*.27;
         }
-        if(innerWidth>innerHeight&&innerHeight<560) target.y+=.12;
+        if(innerWidth>innerHeight&&innerHeight<560) target.y+=stormRun()&&training.phase!=='ready'?.34:.12;
         target.applyMatrix4(baseGroup.matrixWorld);
       }
       camera.position.set(
