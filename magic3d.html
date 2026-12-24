@@ -17,7 +17,7 @@
   }
   #app{position:fixed;inset:0}
   #stage{position:absolute;inset:0;touch-action:none}
-  #stage canvas{display:block}
+  #stage canvas{display:block;touch-action:none}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
   button:active{transform:scale(.96)}
   button:focus-visible{outline:2px solid #5ec8ff;outline-offset:2px}
@@ -360,8 +360,8 @@ var matFrag2=matFrag.clone();matFrag2.color=new THREE.Color(0x4a3577);matFrag2.e
 for(var fi=0;fi<16;fi++){
   var frag=new THREE.Mesh(new THREE.OctahedronGeometry(0.13+Math.random()*0.38,0),fi%4===0?matFrag2:matFrag);
   frag.scale.y=1.7+Math.random()*1.4;
-  var ang=Math.random()*Math.PI*2,raio=6.4+Math.random()*5.5;
-  frag.position.set(Math.cos(ang)*raio,Math.sin(ang)*raio*0.78,-6-Math.random()*5);
+  var ang=Math.random()*Math.PI*2,raioFrag=6.4+Math.random()*5.5;
+  frag.position.set(Math.cos(ang)*raioFrag,Math.sin(ang)*raioFrag*0.78,-6-Math.random()*5);
   frag.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
   frag.userData={vel:0.1+Math.random()*0.35,fase:Math.random()*6.28,y0:frag.position.y};
   scene.add(frag);fragmentos.push(frag);
@@ -809,7 +809,7 @@ var raycaster=new THREE.Raycaster();
 var ponteiros=new Map();
 var arrasteVista=null,pinca=null,arrasteCamada=null,potencial=null;
 
-function raio(x,y){
+function lancarRaio(x,y){
   var ndc=new THREE.Vector2((x/innerWidth)*2-1,-(y/innerHeight)*2+1);
   raycaster.setFromCamera(ndc,camera);
   return raycaster.ray;
@@ -835,7 +835,7 @@ stage.addEventListener('pointerdown',function(e){
   }
   if(ponteiros.size>2)return;
   velAng=0;
-  raio(e.clientX,e.clientY);
+  lancarRaio(e.clientX,e.clientY);
   var hits=raycaster.intersectObjects(alvosToque,false);
   if(hits.length&&jogando&&!ocupado()&&!resolvendo){
     var hit=hits[0];
@@ -857,7 +857,7 @@ function pontoNoPlanoFace(x,y,pot){
   var normalMundo=pot.normal.clone().applyQuaternion(vista);
   var plano=new THREE.Plane().setFromNormalAndCoplanarPoint(normalMundo,pot.pontoMundo);
   var ponto=new THREE.Vector3();
-  if(!raio(x,y).intersectPlane(plano,ponto))return null;
+  if(!lancarRaio(x,y).intersectPlane(plano,ponto))return null;
   return ponto;
 }
 function iniciarArrasteCamada(e){
